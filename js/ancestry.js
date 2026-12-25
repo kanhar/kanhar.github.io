@@ -297,6 +297,107 @@
         });
     }
 
+    function setupPanoramaViewer() {
+        const viewport = document.getElementById('panorama-viewport');
+        const img = document.getElementById('panorama-img');
+        const scrubber = document.getElementById('panorama-scrubber');
+        const zoomLabel = document.getElementById('pano-zoom-label');
+        const zoomInBtn = document.getElementById('pano-zoom-in');
+        const zoomOutBtn = document.getElementById('pano-zoom-out');
+        if (!viewport || !img) return;
+
+        let zoom = 1;
+        const MIN_ZOOM = 1;
+        const MAX_ZOOM = 2.75;
+        let initialized = false;
+
+        function applyZoom(newZoom, anchorRatioX) {
+            const maxScrollBefore = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+            const ratio = anchorRatioX !== undefined ? anchorRatioX : viewport.scrollLeft / maxScrollBefore;
+
+            zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
+            img.style.height = `${Math.round(440 * zoom)}px`;
+            if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+
+            const maxScrollAfter = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+            viewport.scrollLeft = Math.round(ratio * maxScrollAfter);
+            syncScrubber();
+        }
+
+        function syncScrubber() {
+            if (!scrubber) return;
+            const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+            if (maxScroll <= 0) return;
+            scrubber.value = String(Math.round((viewport.scrollLeft / maxScroll) * 1000));
+        }
+
+        function jumpTo(fraction) {
+            const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+            viewport.scrollTo({ left: Math.round(fraction * maxScroll), behavior: 'smooth' });
+        }
+
+        // Center on Anand Joo Tikoo (~56%) when first opened
+        function ensureCentered() {
+            if (initialized) return;
+            if (img.complete && img.naturalWidth > 0 && viewport.clientWidth > 0) {
+                initialized = true;
+                applyZoom(1, 0.56);
+            }
+        }
+
+        img.addEventListener('load', () => {
+            img.classList.add('is-loaded');
+            ensureCentered();
+        });
+
+        // Expose hook for tab switch
+        window._initScrollPanorama = ensureCentered;
+
+        // Drag to pan
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let startScrollLeft = 0;
+        let startScrollTop = 0;
+
+        viewport.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            viewport.classList.add('is-dragging');
+            startX = e.pageX;
+            startY = e.pageY;
+            startScrollLeft = viewport.scrollLeft;
+            startScrollTop = viewport.scrollTop;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            viewport.scrollLeft = startScrollLeft - (e.pageX - startX);
+            viewport.scrollTop = startScrollTop - (e.pageY - startY);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            viewport.classList.remove('is-dragging');
+        });
+
+        viewport.addEventListener('scroll', syncScrubber, { passive: true });
+
+        if (scrubber) {
+            scrubber.addEventListener('input', () => {
+                const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+                viewport.scrollLeft = Math.round((Number(scrubber.value) / 1000) * maxScroll);
+            });
+        }
+
+        if (zoomInBtn) zoomInBtn.addEventListener('click', () => applyZoom(zoom + 0.35));
+        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => applyZoom(zoom - 0.35));
+
+        document.querySelectorAll('[data-jump]').forEach((btn) => {
+            btn.addEventListener('click', () => jumpTo(Number(btn.dataset.jump)));
+        });
+    }
+
     function setupTabs() {
         const tabs = document.querySelectorAll('.ancestry-tab');
         const panels = {
@@ -315,12 +416,16 @@
                 Object.entries(panels).forEach(([key, panel]) => {
                     panel.classList.toggle('hide', key !== target);
                 });
+                if (target === 'scrolls' && window._initScrollPanorama) {
+                    requestAnimationFrame(window._initScrollPanorama);
+                }
             });
         });
     }
 
     async function init() {
         setupTabs();
+        setupPanoramaViewer();
 
         const res = await fetch('data/ancestry.json');
         const data = await res.json();

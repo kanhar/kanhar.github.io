@@ -68,8 +68,47 @@
 
             <!-- Tab 2: Scanned Manuscript Scrolls -->
             <section id="tab-scrolls" class="ancestry-panel hide">
+                <div class="panorama-box">
+                    <div class="panorama-toolbar">
+                        <div class="panorama-title">
+                            <strong>Stitched Full Manuscript Scroll</strong>
+                            <span>19 scans seamlessly aligned (11,233 &times; 551 px) &mdash; drag to pan, zoom to read handwriting</span>
+                        </div>
+                        <div class="panorama-controls">
+                            <button type="button" class="pano-btn" data-jump="0" title="Jump to left edge">Left Edge</button>
+                            <button type="button" class="pano-btn pano-btn-accent" data-jump="0.56" title="Jump to Anand Joo Tikoo (center)">Anand Joo Tikoo</button>
+                            <button type="button" class="pano-btn" data-jump="1" title="Jump to right edge">Right Edge</button>
+                            <span class="pano-divider" aria-hidden="true"></span>
+                            <button type="button" class="pano-btn" id="pano-zoom-out" aria-label="Zoom out"><i class="fas fa-search-minus" aria-hidden="true"></i></button>
+                            <span class="pano-zoom-label" id="pano-zoom-label">100%</span>
+                            <button type="button" class="pano-btn" id="pano-zoom-in" aria-label="Zoom in"><i class="fas fa-search-plus" aria-hidden="true"></i></button>
+                            <a href="ancestry/MunshiScrollStitched.webp" target="_blank" rel="noopener" class="pano-btn" title="Open full-size stitched image in new tab">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="panorama-viewport" id="panorama-viewport" tabindex="0" aria-label="Interactive stitched manuscript scroll">
+                        <img
+                            id="panorama-img"
+                            src="ancestry/MunshiScrollStitched.webp"
+                            alt="Complete stitched Munshi Family manuscript scroll"
+                            loading="lazy"
+                            decoding="async"
+                            draggable="false"
+                        >
+                    </div>
+
+                    <div class="panorama-scrubber-wrap">
+                        <span>Left</span>
+                        <input type="range" id="panorama-scrubber" min="0" max="1000" value="560" aria-label="Scroll position along manuscript">
+                        <span>Right</span>
+                    </div>
+                </div>
+
+                <h3 class="scroll-parts-heading">Individual Scanned Parts (19)</h3>
                 <p class="ancestry-scroll-note">
-                    Click any page of the original handwritten family scroll to view full-size in the lightbox (use arrow keys to flip pages).
+                    Click any individual scan below to inspect it in the lightbox (use arrow keys to flip pages).
                 </p>
                 <div class="card-grid ancestry-scroll-grid" id="ancestry-scroll-grid"></div>
             </section>
