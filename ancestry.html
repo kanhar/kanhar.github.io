@@ -53,7 +53,10 @@
 
             <div class="ancestry-tabs" role="tablist" aria-label="Ancestry views">
                 <button type="button" class="ancestry-tab is-active" role="tab" aria-selected="true" data-tab="explorer">
-                    <i class="fas fa-sitemap" aria-hidden="true"></i> Family Tree Explorer
+                    <i class="fas fa-address-book" aria-hidden="true"></i> Family Tree Explorer
+                </button>
+                <button type="button" class="ancestry-tab" role="tab" aria-selected="false" data-tab="fulltree">
+                    <i class="fas fa-project-diagram" aria-hidden="true"></i> Full Tree Map
                 </button>
                 <button type="button" class="ancestry-tab" role="tab" aria-selected="false" data-tab="timeline">
                     <i class="fas fa-hourglass-half" aria-hidden="true"></i> Historical Timeline
@@ -85,7 +88,37 @@
                 </div>
             </section>
 
-            <!-- Tab 2: Historical Timeline -->
+            <!-- Tab 2: Full Interactive Tree Map (All 13 Generations) -->
+            <section id="tab-fulltree" class="ancestry-panel hide">
+                <div class="fulltree-box">
+                    <div class="panorama-toolbar">
+                        <div class="panorama-title">
+                            <strong>Complete Munshi Family Tree (13 Generations)</strong>
+                            <span>Drag to pan, scroll/buttons to zoom, click any person to highlight their full lineage back to 1645</span>
+                        </div>
+                        <div class="panorama-controls">
+                            <div class="fulltree-search-wrap">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                                <input type="search" id="fulltree-search" placeholder="Fly to person..." list="fulltree-datalist" aria-label="Fly to person in full tree">
+                                <datalist id="fulltree-datalist"></datalist>
+                            </div>
+                            <button type="button" class="pano-btn pano-btn-accent" id="ft-center-selected" title="Fly to currently selected person">Selected</button>
+                            <button type="button" class="pano-btn" id="ft-fit-all" title="Zoom to fit entire tree">Fit All</button>
+                            <span class="pano-divider" aria-hidden="true"></span>
+                            <button type="button" class="pano-btn" id="ft-zoom-out" aria-label="Zoom out"><i class="fas fa-search-minus" aria-hidden="true"></i></button>
+                            <span class="pano-zoom-label" id="ft-zoom-label">75%</span>
+                            <button type="button" class="pano-btn" id="ft-zoom-in" aria-label="Zoom in"><i class="fas fa-search-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="fulltree-stage" id="fulltree-stage">
+                        <svg id="fulltree-svg" class="fulltree-svg" role="img" aria-label="Complete interactive Munshi family tree"></svg>
+                        <div class="fulltree-hud" id="fulltree-hud"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Historical Timeline -->
             <section id="tab-timeline" class="ancestry-panel hide">
                 <div class="timeline-chart-card">
                     <div class="timeline-chart-head">

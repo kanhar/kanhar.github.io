@@ -240,7 +240,12 @@
             <div class="visual-tree-wrap">
                 <div class="visual-tree-head">
                     <h3>Interactive Family Diagram</h3>
-                    <span>Click any box to walk the tree</span>
+                    <div class="visual-tree-actions">
+                        <span>Click any box to walk the tree</span>
+                        <button type="button" class="open-fulltree-btn" data-open-fulltree="${p.id}">
+                            <i class="fas fa-project-diagram" aria-hidden="true"></i> Open Full Tree Map
+                        </button>
+                    </div>
                 </div>
                 <div class="visual-tree-scroll">
                     <svg class="visual-tree-svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Visual family tree around ${escapeHtml(p.name)}">
@@ -614,10 +619,304 @@
         }).join('');
     }
 
+    /* ============================================================
+       Full 424-Node Interactive SVG Tree Map (Pan, Zoom, Lineage)
+       ============================================================ */
+    let ftState = {
+        built: false,
+        positions: new Map(),
+        treeW: 2600,
+        treeH: 7000,
+        scale: 0.75,
+        tx: 40,
+        ty: 40
+    };
+
+    function buildFullTreeMap(rootId) {
+        if (ftState.built) return;
+        const svg = document.getElementById('fulltree-svg');
+        const stage = document.getElementById('fulltree-stage');
+        const datalist = document.getElementById('fulltree-datalist');
+        if (!svg || !stage) return;
+
+        // Populate search datalist with all connected named people
+        const NODE_W = 158;
+        const NODE_H = 34;
+        const COL_STEP = 205;
+        const ROW_STEP = 40;
+        const PAD_X = 36;
+        const PAD_Y = 36;
+
+        let nextLeafY = 0;
+        const positions = new Map();
+        const edgesList = [];
+        const visited = new Set();
+
+        function layout(id, depth) {
+            if (visited.has(id)) return null;
+            visited.add(id);
+            const p = byId.get(id);
+            if (!p) return null;
+
+            const x = PAD_X + depth * COL_STEP;
+            const childYs = [];
+            for (const cid of p.children) {
+                const cy = layout(cid, depth + 1);
+                if (cy !== null) {
+                    childYs.push(cy);
+                    edgesList.push({ from: id, to: cid });
+                }
+            }
+
+            let y;
+            if (!childYs.length) {
+                y = PAD_Y + nextLeafY * ROW_STEP;
+                nextLeafY += 1;
+            } else {
+                y = (childYs[0] + childYs[childYs.length - 1]) / 2;
+            }
+
+            positions.set(id, { x, y, depth });
+            return y;
+        }
+
+        layout(rootId, 0);
+
+        let maxX = 0;
+        let maxY = 0;
+        for (const pos of positions.values()) {
+            if (pos.x + NODE_W > maxX) maxX = pos.x + NODE_W;
+            if (pos.y + NODE_H > maxY) maxY = pos.y + NODE_H;
+        }
+
+        ftState.positions = positions;
+        ftState.treeW = maxX + PAD_X;
+        ftState.treeH = maxY + PAD_Y;
+        ftState.built = true;
+
+        if (datalist) {
+            datalist.innerHTML = Array.from(positions.keys())
+                .map((id) => byId.get(id))
+                .filter((p) => p && p.name !== '(Unnamed)')
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((p) => {
+                    const yrs = formatYears(p);
+                    const label = yrs ? `${p.name} (${yrs}) [#${p.id}]` : `${p.name} [#${p.id}]`;
+                    return `<option value="${escapeHtml(label)}"></option>`;
+                })
+                .join('');
+        }
+
+        // Generation header labels along the top
+        let maxDepth = 0;
+        for (const pos of positions.values()) if (pos.depth > maxDepth) maxDepth = pos.depth;
+        let genHeaders = '';
+        for (let d = 0; d <= maxDepth; d++) {
+            const gx = PAD_X + d * COL_STEP + NODE_W / 2;
+            genHeaders += `<text x="${gx}" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8b949e" letter-spacing="0.06em">GEN ${d + 1}</text>`;
+        }
+
+        const edgesSvg = edgesList
+            .map(({ from, to }) => {
+                const a = positions.get(from);
+                const b = positions.get(to);
+                const x1 = a.x + NODE_W;
+                const y1 = a.y + NODE_H / 2;
+                const x2 = b.x;
+                const y2 = b.y + NODE_H / 2;
+                const mx = (x1 + x2) / 2;
+                return `<path class="ft-edge" data-from="${from}" data-to="${to}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none"/>`;
+            })
+            .join('');
+
+        const nodesSvg = Array.from(positions.entries())
+            .map(([id, pos]) => {
+                const p = byId.get(id);
+                const yrs = formatYears(p);
+                const textY = yrs ? pos.y + 15 : pos.y + 21;
+                return `
+                    <g class="ft-node" data-ft-id="${id}" role="button" tabindex="0">
+                        <rect x="${pos.x}" y="${pos.y}" width="${NODE_W}" height="${NODE_H}" rx="7"/>
+                        <text class="ft-name" x="${pos.x + 9}" y="${textY}">${escapeHtml(truncateLabel(p.name, 20))}</text>
+                        ${yrs ? `<text class="ft-yrs" x="${pos.x + 9}" y="${pos.y + 27}">${escapeHtml(yrs)}</text>` : ''}
+                    </g>
+                `;
+            })
+            .join('');
+
+        svg.innerHTML = `<g id="fulltree-viewport">${genHeaders}<g class="ft-edges-layer">${edgesSvg}</g><g class="ft-nodes-layer">${nodesSvg}</g></g>`;
+
+        const zoomLabel = document.getElementById('ft-zoom-label');
+
+        function applyTransform() {
+            const vp = document.getElementById('fulltree-viewport');
+            if (vp) vp.setAttribute('transform', `translate(${ftState.tx.toFixed(1)}, ${ftState.ty.toFixed(1)}) scale(${ftState.scale.toFixed(3)})`);
+            if (zoomLabel) zoomLabel.textContent = `${Math.round(ftState.scale * 100)}%`;
+        }
+
+        function setZoom(newScale, cx, cy) {
+            const rect = stage.getBoundingClientRect();
+            const px = cx !== undefined ? cx : rect.width / 2;
+            const py = cy !== undefined ? cy : rect.height / 2;
+            const clamped = Math.max(0.12, Math.min(1.8, newScale));
+            const factor = clamped / ftState.scale;
+            ftState.tx = px - (px - ftState.tx) * factor;
+            ftState.ty = py - (py - ftState.ty) * factor;
+            ftState.scale = clamped;
+            applyTransform();
+        }
+
+        function flyToNode(id, targetScale) {
+            const pos = positions.get(id);
+            if (!pos) return;
+            const rect = stage.getBoundingClientRect();
+            const w = rect.width || 900;
+            const h = rect.height || 600;
+            if (targetScale) ftState.scale = targetScale;
+            ftState.tx = w / 2 - (pos.x + NODE_W / 2) * ftState.scale;
+            ftState.ty = h / 2 - (pos.y + NODE_H / 2) * ftState.scale;
+            applyTransform();
+        }
+
+        function fitAll() {
+            const rect = stage.getBoundingClientRect();
+            const w = rect.width || 900;
+            const h = rect.height || 600;
+            const s = Math.min((w - 32) / ftState.treeW, (h - 32) / ftState.treeH);
+            ftState.scale = Math.max(0.12, Math.min(1, s));
+            ftState.tx = (w - ftState.treeW * ftState.scale) / 2;
+            ftState.ty = (h - ftState.treeH * ftState.scale) / 2;
+            applyTransform();
+        }
+
+        function highlightLineage(id) {
+            selectedId = id;
+            const ancestors = getAncestors(id);
+            const ancIds = new Set(ancestors.map((a) => a.id));
+
+            svg.querySelectorAll('.ft-node.is-lineage, .ft-node.is-selected').forEach((el) => {
+                el.classList.remove('is-lineage', 'is-selected');
+            });
+            svg.querySelectorAll('.ft-edge.is-lineage').forEach((el) => {
+                el.classList.remove('is-lineage');
+            });
+
+            ancIds.forEach((aid) => {
+                const n = svg.querySelector(`.ft-node[data-ft-id="${aid}"]`);
+                if (n) n.classList.add(aid === id ? 'is-selected' : 'is-lineage');
+            });
+
+            for (let i = 0; i < ancestors.length - 1; i++) {
+                const e = svg.querySelector(`.ft-edge[data-from="${ancestors[i].id}"][data-to="${ancestors[i + 1].id}"]`);
+                if (e) e.classList.add('is-lineage');
+            }
+
+            // Update floating HUD card
+            const hud = document.getElementById('fulltree-hud');
+            const p = byId.get(id);
+            if (hud && p) {
+                const yrs = formatYears(p);
+                const desc = countDescendants(id);
+                hud.innerHTML = `
+                    <div class="ft-hud-info">
+                        <strong>${escapeHtml(p.name)}</strong>
+                        <span>Gen ${ancestors.length}${yrs ? ' · ' + escapeHtml(yrs) : ''}${desc ? ` · ${desc} descendants` : ''}</span>
+                    </div>
+                    <button type="button" class="pano-btn pano-btn-accent" data-open-profile="${p.id}">Open Profile</button>
+                `;
+            }
+        }
+
+        // Expose helpers
+        window._ftFocusPerson = (id, scale = 0.85) => {
+            if (!positions.has(id)) id = rootId;
+            highlightLineage(id);
+            flyToNode(id, scale);
+        };
+
+        // Drag to pan
+        let dragging = false;
+        let moved = false;
+        let sx = 0;
+        let sy = 0;
+        let stx = 0;
+        let sty = 0;
+
+        stage.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.fulltree-hud')) return;
+            dragging = true;
+            moved = false;
+            stage.classList.add('is-dragging');
+            sx = e.clientX;
+            sy = e.clientY;
+            stx = ftState.tx;
+            sty = ftState.ty;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - sx;
+            const dy = e.clientY - sy;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+            ftState.tx = stx + dx;
+            ftState.ty = sty + dy;
+            applyTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            dragging = false;
+            stage.classList.remove('is-dragging');
+        });
+
+        // Wheel zoom
+        stage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const rect = stage.getBoundingClientRect();
+            const factor = e.deltaY < 0 ? 1.15 : 0.87;
+            setZoom(ftState.scale * factor, e.clientX - rect.left, e.clientY - rect.top);
+        }, { passive: false });
+
+        // Click node to highlight lineage
+        svg.addEventListener('click', (e) => {
+            if (moved) return;
+            const node = e.target.closest('.ft-node');
+            if (!node) return;
+            const id = Number(node.dataset.ftId);
+            highlightLineage(id);
+            renderPersonDetail(id);
+        });
+
+        // Toolbar buttons
+        document.getElementById('ft-zoom-in').addEventListener('click', () => setZoom(ftState.scale * 1.25));
+        document.getElementById('ft-zoom-out').addEventListener('click', () => setZoom(ftState.scale * 0.8));
+        document.getElementById('ft-fit-all').addEventListener('click', fitAll);
+        document.getElementById('ft-center-selected').addEventListener('click', () => window._ftFocusPerson(selectedId, 0.85));
+
+        // Search & fly to person
+        const ftSearch = document.getElementById('fulltree-search');
+        if (ftSearch) {
+            ftSearch.addEventListener('change', () => {
+                const val = ftSearch.value.trim();
+                const idMatch = val.match(/\[#(\d+)\]/);
+                let targetId = idMatch ? Number(idMatch[1]) : null;
+                if (!targetId && val) {
+                    const lower = val.toLowerCase();
+                    const hit = allPeople.find((p) => positions.has(p.id) && p.name.toLowerCase().includes(lower));
+                    if (hit) targetId = hit.id;
+                }
+                if (targetId && positions.has(targetId)) {
+                    window._ftFocusPerson(targetId, 0.9);
+                    renderPersonDetail(targetId);
+                }
+            });
+        }
+    }
+
     function switchToTab(target) {
         const tabs = document.querySelectorAll('.ancestry-tab');
         const panels = {
             explorer: document.getElementById('tab-explorer'),
+            fulltree: document.getElementById('tab-fulltree'),
             timeline: document.getElementById('tab-timeline'),
             scrolls: document.getElementById('tab-scrolls')
         };
@@ -629,6 +928,12 @@
         Object.entries(panels).forEach(([key, panel]) => {
             if (panel) panel.classList.toggle('hide', key !== target);
         });
+        if (target === 'fulltree') {
+            buildFullTreeMap(1);
+            requestAnimationFrame(() => {
+                if (window._ftFocusPerson) window._ftFocusPerson(selectedId, 0.8);
+            });
+        }
         if (target === 'scrolls' && window._initScrollPanorama) {
             requestAnimationFrame(window._initScrollPanorama);
         }
@@ -683,13 +988,34 @@
 
         // Quick-start & timeline jump-to-person buttons
         document.addEventListener('click', (e) => {
+            const openProfile = e.target.closest('[data-open-profile]');
+            if (openProfile) {
+                const id = Number(openProfile.dataset.openProfile);
+                if (byId.has(id)) {
+                    switchToTab('explorer');
+                    renderPersonDetail(id);
+                }
+                return;
+            }
+            const openFt = e.target.closest('[data-open-fulltree]');
+            if (openFt) {
+                selectedId = Number(openFt.dataset.openFulltree);
+                switchToTab('fulltree');
+                return;
+            }
             const jumpBtn = e.target.closest('[data-jump-person]');
             if (!jumpBtn) return;
             const id = Number(jumpBtn.dataset.jumpPerson);
             if (!byId.has(id)) return;
-            switchToTab('explorer');
-            renderPersonDetail(id);
-            document.getElementById('ancestry-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const activeTab = document.querySelector('.ancestry-tab.is-active')?.dataset.tab;
+            if (activeTab === 'fulltree' && window._ftFocusPerson) {
+                renderPersonDetail(id);
+                window._ftFocusPerson(id, 0.85);
+            } else {
+                switchToTab('explorer');
+                renderPersonDetail(id);
+                document.getElementById('ancestry-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
         });
 
         // Search handler

@@ -790,6 +790,172 @@ main,
     color: var(--color-muted);
 }
 
+.visual-tree-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.open-fulltree-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    background: #fff0f3;
+    border: 1px solid #fecdd3;
+    border-radius: 6px;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.open-fulltree-btn:hover {
+    background: #ffe4e6;
+    border-color: var(--color-accent);
+}
+
+/* Full 13-Generation Interactive Tree Map */
+.fulltree-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.fulltree-search-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.6rem;
+    background: var(--color-sidebar);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+}
+
+.fulltree-search-wrap input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--color-text);
+    width: 155px;
+}
+
+.fulltree-stage {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    overflow: hidden;
+    cursor: grab;
+    background: radial-gradient(#e5e7eb 1px, transparent 1px) 0 0 / 20px 20px, #fcfcfd;
+    user-select: none;
+}
+
+.fulltree-stage.is-dragging {
+    cursor: grabbing;
+}
+
+.fulltree-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    font-family: var(--font-body);
+}
+
+.ft-edge {
+    stroke: #d0d7de;
+    stroke-width: 1.4;
+    transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+.ft-edge.is-lineage {
+    stroke: var(--color-accent);
+    stroke-width: 2.6;
+}
+
+.ft-node {
+    cursor: pointer;
+}
+
+.ft-node rect {
+    fill: #ffffff;
+    stroke: #d0d7de;
+    stroke-width: 1.2;
+    transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.ft-node:hover rect {
+    fill: #fff5f7;
+    stroke: var(--color-accent);
+}
+
+.ft-node.is-lineage rect {
+    fill: #fff5f7;
+    stroke: #f43f5e;
+    stroke-width: 1.8;
+}
+
+.ft-node.is-selected rect {
+    fill: #ffe4e6;
+    stroke: var(--color-accent);
+    stroke-width: 2.4;
+}
+
+.ft-name {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #1f2328;
+    pointer-events: none;
+}
+
+.ft-node.is-selected .ft-name,
+.ft-node.is-lineage .ft-name {
+    fill: #9f1239;
+    font-weight: 700;
+}
+
+.ft-yrs {
+    font-size: 9.2px;
+    fill: #59636e;
+    pointer-events: none;
+}
+
+.fulltree-hud {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+    backdrop-filter: blur(4px);
+    max-width: calc(100% - 2rem);
+}
+
+.ft-hud-info strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--color-text);
+}
+
+.ft-hud-info span {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+}
+
 .visual-tree-scroll {
     overflow-x: auto;
     padding: 0.5rem 0.25rem;
