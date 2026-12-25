@@ -3,13 +3,13 @@
     "country": "US",
     "slug": "us",
     "cover": "media/202006/104177690_283525483003562_3437055318567665355_n_18033346366270514.webp",
-    "count": 18
+    "count": 30
   },
   {
     "country": "India",
     "slug": "india",
     "cover": "media/202003/88200724_214775729927376_7998703320516527320_n_17907107089422525.webp",
-    "count": 10
+    "count": 11
   },
   {
     "country": "Turkey",
@@ -87,13 +87,13 @@
     "country": "Canada",
     "slug": "canada",
     "cover": "media/201909/70009615_107834067136240_1330766374185543448_n_18063708772148581.webp",
-    "count": 4
+    "count": 5
   },
   {
     "country": "France",
     "slug": "france",
     "cover": "media/201907/67374046_109194606918789_1009225673506551443_n_17980440790265175.webp",
-    "count": 2
+    "count": 3
   },
   {
     "country": "Italy",
@@ -111,6 +111,30 @@
     "country": "Panama",
     "slug": "panama",
     "cover": "media/Panama/image005.webp",
+    "count": 1
+  },
+  {
+    "country": "Scotland",
+    "slug": "scotland",
+    "cover": "media/Scotland/LochLomondStirlingPortencross/image001.webp",
+    "count": 1
+  },
+  {
+    "country": "Nicaragua",
+    "slug": "nicaragua",
+    "cover": "media/Nicaragua/PlayaGiganteRanchoSantana/image001.webp",
+    "count": 1
+  },
+  {
+    "country": "UAE",
+    "slug": "uae",
+    "cover": "media/UAE/DubaiUAE/image001.webp",
+    "count": 1
+  },
+  {
+    "country": "England",
+    "slug": "england",
+    "cover": "media/England/LondonLiverpoolLakeDistrict/image001.webp",
     "count": 1
   }
 ]

@@ -1,4 +1,18 @@
 {
+  "Victoria, BC, Canada": {
+    "Desc": "Nov 25 – 27, 2023",
+    "Country": "Canada",
+    "Images": [
+      "media/Canada/VictoriaBC/image001.webp",
+      "media/Canada/VictoriaBC/image002.webp",
+      "media/Canada/VictoriaBC/image003.webp",
+      "media/Canada/VictoriaBC/image004.webp",
+      "media/Canada/VictoriaBC/image005.webp",
+      "media/Canada/VictoriaBC/image006.webp",
+      "media/Canada/VictoriaBC/image007.webp",
+      "media/Canada/VictoriaBC/image008.webp"
+    ]
+  },
   "Ottawa, Canada": {
     "Desc": "My crew! Honored to know every one of you. Thank you for making me who I am today.",
     "Country": "Canada",
