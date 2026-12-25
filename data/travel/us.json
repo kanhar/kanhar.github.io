@@ -1,4 +1,53 @@
 {
+  "Albuquerque, NM": {
+    "Desc": "Albuquerque, New Mexico - High-desert skies framed by the Sandia Mountains, adobe courtyards in Old Town, and Route 66 neon still holding its ground. Between the Rio Grande bosque and the unmistakable aroma of roasting green chile, Albuquerque has an easy, sun-baked sprawl all its own.",
+    "Country": "US",
+    "Images": [
+      "media/US/Albuquerque/image001.webp",
+      "media/US/Albuquerque/image002.webp",
+      "media/US/Albuquerque/image003.webp",
+      "media/US/Albuquerque/image004.webp",
+      "media/US/Albuquerque/image005.webp",
+      "media/US/Albuquerque/image006.webp",
+      "media/US/Albuquerque/image007.webp",
+      "media/US/Albuquerque/image008.webp",
+      "media/US/Albuquerque/image009.webp",
+      "media/US/Albuquerque/image010.webp",
+      "media/US/Albuquerque/image011.webp",
+      "media/US/Albuquerque/image012.webp",
+      "media/US/Albuquerque/image013.webp",
+      "media/US/Albuquerque/image014.webp"
+    ]
+  },
+  "Little Compton & Sakonnet Point, RI": {
+    "Desc": "Little Compton & Sakonnet Point, Rhode Island - Quiet coastal farmland, low stone walls, and rocky shoreline tucked far away from the usual New England summer crowds. Out at Sakonnet Point, with the lighthouse offshore and salt air blowing across the rocks, it feels like Rhode Island at its most unhurried.",
+    "Country": "US",
+    "Images": [
+      "media/US/LittleComptonSakonnetPoint/image001.webp",
+      "media/US/LittleComptonSakonnetPoint/image002.webp",
+      "media/US/LittleComptonSakonnetPoint/image003.webp",
+      "media/US/LittleComptonSakonnetPoint/image004.webp",
+      "media/US/LittleComptonSakonnetPoint/image005.webp",
+      "media/US/LittleComptonSakonnetPoint/image006.webp",
+      "media/US/LittleComptonSakonnetPoint/image007.webp",
+      "media/US/LittleComptonSakonnetPoint/image008.webp",
+      "media/US/LittleComptonSakonnetPoint/image009.webp",
+      "media/US/LittleComptonSakonnetPoint/image010.webp",
+      "media/US/LittleComptonSakonnetPoint/image011.webp",
+      "media/US/LittleComptonSakonnetPoint/image012.webp"
+    ]
+  },
+  "Acadia National Park, ME": {
+    "Desc": "Acadia National Park, Maine - Granite headlands plunging straight into the Atlantic, spruce-lined carriage roads, and some of the crispest coastal air on the East Coast. Catching it in May meant wide-open trails, dramatic ocean views, and Maine scenery without the peak-summer traffic.",
+    "Country": "US",
+    "Images": [
+      "media/US/AcadiaNationalPark/image001.webp",
+      "media/US/AcadiaNationalPark/image002.webp",
+      "media/US/AcadiaNationalPark/image003.webp",
+      "media/US/AcadiaNationalPark/image004.webp",
+      "media/US/AcadiaNationalPark/image005.webp"
+    ]
+  },
   "Yellowstone & Montana": {
     "Desc": "Yellowstone & Montana - Big sky country lives up to the advertisement, with enough wide-open horizon to make East Coast traffic feel like a distant rumor. In Yellowstone, the earth is visibly boiling, steaming, and bubbling right beneath the boardwalks while bison casually hold up traffic with zero regard for anyone's itinerary.",
     "Country": "US",
