@@ -497,6 +497,7 @@
         renderHomeGrid,
         renderCollectionPage,
         renderAsyncCollectionPage,
-        renderEmbedPage
+        renderEmbedPage,
+        openLightbox
     };
 })();

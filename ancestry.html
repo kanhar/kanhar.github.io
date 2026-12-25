@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kanhar Munshi">
+    <meta name="description" content="The Munshi Family History — interactive genealogy tree of 436 individuals tracing the lineage of Anand Joo Tikoo from 1645 Kashmir, plus original scanned manuscript scrolls.">
+    <meta property="og:title" content="Kanhar Munshi | Ancestry — The Munshi Family History">
+    <meta property="og:description" content="Interactive genealogy tree of 436 individuals tracing the Munshi family from 1645 Kashmir, plus scanned historical manuscript scrolls.">
+    <meta property="og:image" content="https://kanhar.github.io/ancestry/ThumbNail2.webp">
+    <meta property="og:type" content="website">
+    <title>Kanhar Munshi | Ancestry</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Serif&family=Patua+One&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/site.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/ancestry.js" defer></script>
+</head>
+<body>
+    <button type="button" id="nav-btn" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <header id="main-header"></header>
+
+    <main id="generic-container">
+        <div class="generic-leaf-container">
+            <h1 class="generic-header">The Munshi Family &mdash; A History</h1>
+            <p class="ancestry-subtitle" id="ancestry-subtitle"></p>
+            <p class="generic-description" id="ancestry-intro"></p>
+
+            <div class="ancestry-stats" id="ancestry-stats"></div>
+
+            <div class="ancestry-tabs" role="tablist" aria-label="Ancestry views">
+                <button type="button" class="ancestry-tab is-active" role="tab" aria-selected="true" data-tab="explorer">
+                    <i class="fas fa-sitemap" aria-hidden="true"></i> Family Tree Explorer
+                </button>
+                <button type="button" class="ancestry-tab" role="tab" aria-selected="false" data-tab="scrolls">
+                    <i class="fas fa-scroll" aria-hidden="true"></i> Scanned Manuscript Scrolls
+                </button>
+            </div>
+
+            <!-- Tab 1: Interactive Family Tree Explorer -->
+            <section id="tab-explorer" class="ancestry-panel">
+                <div class="ancestry-layout">
+                    <aside class="ancestry-directory">
+                        <div class="ancestry-search-wrap">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                id="ancestry-search"
+                                placeholder="Search 416 individuals by name or year..."
+                                aria-label="Search family members"
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="ancestry-count-bar" id="ancestry-match-count"></div>
+                        <ul class="ancestry-name-list" id="ancestry-name-list" role="listbox" aria-label="Family index"></ul>
+                    </aside>
+
+                    <div class="ancestry-detail" id="ancestry-detail"></div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Scanned Manuscript Scrolls -->
+            <section id="tab-scrolls" class="ancestry-panel hide">
+                <p class="ancestry-scroll-note">
+                    Click any page of the original handwritten family scroll to view full-size in the lightbox (use arrow keys to flip pages).
+                </p>
+                <div class="card-grid ancestry-scroll-grid" id="ancestry-scroll-grid"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

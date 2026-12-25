@@ -16,8 +16,8 @@ const HOME_ITEMS = {
         "Images": ["media/food/ShrimpWithCurry/image001.webp"]
     },
     "Ancestry": {
-        "Link": "ancestry/main.html",
-        "Images": ["ancestry/ThumbNail2.jpg"]
+        "Link": "ancestry.html",
+        "Images": ["ancestry/ThumbNail2.webp"]
     },
     "Video": {
         "Link": "video.html",

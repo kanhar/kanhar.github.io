@@ -7,7 +7,7 @@
         { label: 'Trails', path: 'trails.html' },
         { label: 'Video', path: 'video.html' },
         { label: 'Blog', path: 'blog.html' },
-        { label: 'Ancestry', path: 'ancestry/main.html' },
+        { label: 'Ancestry', path: 'ancestry.html' },
         { label: 'Carpentry', path: 'carpentry.html' }
     ];
 
