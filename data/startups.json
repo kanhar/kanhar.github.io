@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Ticket Defend",
+    "tagline": "Automated audit of Washington speed camera citations",
+    "status": "Live",
+    "url": "https://ticketdefend.org/",
+    "urlLabel": "ticketdefend.org",
+    "accent": "#0f766e",
+    "icon": "fas fa-shield-alt",
+    "description": "Enter a Washington work-zone speed camera citation and automatically audit the State's own public records for technical and statutory defects—complete with an evidence dossier. If nothing is found, you pay nothing.",
+    "tags": ["CivicTech", "Public Records", "Automation"]
+  },
+  {
+    "name": "HouseMemoir",
+    "tagline": "Custom archival property history books & hazard dossiers",
+    "status": "Live",
+    "url": "https://housememoir.web.app",
+    "urlLabel": "housememoir.web.app",
+    "secondaryUrl": "https://housememoir.web.app/b/demo",
+    "secondaryLabel": "Sample Interactive Book",
+    "accent": "#9a3412",
+    "icon": "fas fa-book-open",
+    "description": "Turns any property address into a custom archival book combining county GIS parcels, architectural blueprints, USGS elevation, FEMA flood zones, and historical land records—zero login required.",
+    "tags": ["PropTech", "GIS & Archival", "Publishing"]
+  }
+]

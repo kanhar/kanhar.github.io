@@ -4,7 +4,7 @@
     const NAV_ITEMS = [
         { label: 'Travel', path: 'travel.html' },
         { label: 'Food', path: 'food.html' },
-        { label: 'Trails', path: 'trails.html' },
+        { label: 'Startups', path: 'startups.html' },
         { label: 'Video', path: 'video.html' },
         { label: 'Blog', path: 'blog.html' },
         { label: 'Ancestry', path: 'ancestry.html' },
