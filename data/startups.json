@@ -22,5 +22,16 @@
     "icon": "fas fa-book-open",
     "description": "Turns any property address into a custom archival book combining county GIS parcels, architectural blueprints, USGS elevation, FEMA flood zones, and historical land records—zero login required.",
     "tags": ["PropTech", "GIS & Archival", "Publishing"]
+  },
+  {
+    "name": "Health Matrix",
+    "tagline": "AI-powered longitudinal biomarker & longevity intelligence",
+    "status": "Private Beta",
+    "url": "https://health-matrix-ai.web.app",
+    "urlLabel": "health-matrix-ai.web.app",
+    "accent": "#059669",
+    "icon": "fas fa-heartbeat",
+    "description": "Unifies years of blood panels, CGM exports, and imaging scans into one longitudinal matrix—contrasting clinical limits with optimal longevity zones and generating targeted supplement & lifestyle protocols behind an AES-256 encrypted family vault.",
+    "tags": ["HealthTech", "AI Protocols", "Longevity"]
   }
 ]
