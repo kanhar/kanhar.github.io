@@ -35,9 +35,28 @@
 
             <div class="ancestry-stats" id="ancestry-stats"></div>
 
+            <div class="ancestry-quickstart" aria-label="Quick start highlights">
+                <span class="qs-label">Quick Jump:</span>
+                <button type="button" class="qs-chip" data-jump-person="1">
+                    <i class="fas fa-landmark" aria-hidden="true"></i> Anand Joo Tikoo <span>(1645, Founder)</span>
+                </button>
+                <button type="button" class="qs-chip" data-jump-person="441">
+                    <i class="fas fa-user" aria-hidden="true"></i> Kanhar Munshi <span>(1985, Gen 13)</span>
+                </button>
+                <button type="button" class="qs-chip" data-jump-person="151">
+                    <i class="fas fa-feather-alt" aria-hidden="true"></i> Dina Nath Munshi <span>(Scroll Compiler)</span>
+                </button>
+                <button type="button" class="qs-chip" data-jump-person="33">
+                    <i class="fas fa-route" aria-hidden="true"></i> Shridar Joo <span>(Pampore Branch)</span>
+                </button>
+            </div>
+
             <div class="ancestry-tabs" role="tablist" aria-label="Ancestry views">
                 <button type="button" class="ancestry-tab is-active" role="tab" aria-selected="true" data-tab="explorer">
                     <i class="fas fa-sitemap" aria-hidden="true"></i> Family Tree Explorer
+                </button>
+                <button type="button" class="ancestry-tab" role="tab" aria-selected="false" data-tab="timeline">
+                    <i class="fas fa-hourglass-half" aria-hidden="true"></i> Historical Timeline
                 </button>
                 <button type="button" class="ancestry-tab" role="tab" aria-selected="false" data-tab="scrolls">
                     <i class="fas fa-scroll" aria-hidden="true"></i> Original Manuscript Scroll
@@ -66,7 +85,19 @@
                 </div>
             </section>
 
-            <!-- Tab 2: Scanned Manuscript Scrolls -->
+            <!-- Tab 2: Historical Timeline -->
+            <section id="tab-timeline" class="ancestry-panel hide">
+                <div class="timeline-chart-card">
+                    <div class="timeline-chart-head">
+                        <h3>Recorded Births Across Four Centuries (1645–1995)</h3>
+                        <p>219 individuals with recorded birth years spanning 13 generations from Mughal Kashmir to today.</p>
+                    </div>
+                    <div class="timeline-bars" id="timeline-bars"></div>
+                </div>
+                <div class="timeline-eras" id="timeline-eras"></div>
+            </section>
+
+            <!-- Tab 3: Original Manuscript Scroll -->
             <section id="tab-scrolls" class="ancestry-panel hide">
                 <div class="panorama-box">
                     <div class="panorama-toolbar">

@@ -128,6 +128,131 @@
         `;
     }
 
+    function truncateLabel(str, maxLen) {
+        return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
+    }
+
+    function renderVisualSvgTree(p, parent, grandparent, siblings, children) {
+        const nodeW = 132;
+        const nodeH = 44;
+        const gapX = 16;
+        const rowY = [];
+        const rows = [];
+
+        if (grandparent) rows.push({ key: 'gp', items: [grandparent] });
+        if (parent) rows.push({ key: 'p', items: [parent] });
+
+        // Middle row: selected person + up to 4 siblings (centered)
+        const maxSibs = 4;
+        const shownSibs = siblings.slice(0, maxSibs);
+        const leftSibs = shownSibs.slice(0, Math.floor(shownSibs.length / 2));
+        const rightSibs = shownSibs.slice(Math.floor(shownSibs.length / 2));
+        const midItems = [...leftSibs, p, ...rightSibs];
+        rows.push({ key: 'mid', items: midItems, extraSibs: Math.max(0, siblings.length - maxSibs) });
+
+        // Bottom row: up to 5 children
+        const maxKids = 5;
+        if (children.length) {
+            rows.push({
+                key: 'kids',
+                items: children.slice(0, maxKids),
+                extraKids: Math.max(0, children.length - maxKids)
+            });
+        }
+
+        const maxCols = Math.max(...rows.map((r) => r.items.length), 1);
+        const padX = 24;
+        const padY = 20;
+        const rowGap = 46;
+        const svgW = Math.max(560, maxCols * (nodeW + gapX) - gapX + padX * 2);
+        const svgH = rows.length * nodeH + (rows.length - 1) * rowGap + padY * 2;
+
+        const pos = new Map();
+        rows.forEach((row, rIdx) => {
+            const y = padY + rIdx * (nodeH + rowGap);
+            rowY.push(y);
+            const rowW = row.items.length * nodeW + (row.items.length - 1) * gapX;
+            const startX = (svgW - rowW) / 2;
+            row.items.forEach((item, cIdx) => {
+                pos.set(item.id, {
+                    x: startX + cIdx * (nodeW + gapX),
+                    y,
+                    cx: startX + cIdx * (nodeW + gapX) + nodeW / 2
+                });
+            });
+        });
+
+        function bezier(x1, y1, x2, y2) {
+            const my = (y1 + y2) / 2;
+            return `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="#d0d7de" stroke-width="1.6"/>`;
+        }
+
+        let edges = '';
+        if (grandparent && parent) {
+            const a = pos.get(grandparent.id);
+            const b = pos.get(parent.id);
+            edges += bezier(a.cx, a.y + nodeH, b.cx, b.y);
+        }
+        if (parent) {
+            const a = pos.get(parent.id);
+            midItems.forEach((m) => {
+                const b = pos.get(m.id);
+                edges += bezier(a.cx, a.y + nodeH, b.cx, b.y);
+            });
+        }
+        if (children.length) {
+            const a = pos.get(p.id);
+            children.slice(0, maxKids).forEach((c) => {
+                const b = pos.get(c.id);
+                edges += bezier(a.cx, a.y + nodeH, b.cx, b.y);
+            });
+        }
+
+        let nodes = '';
+        rows.forEach((row) => {
+            row.items.forEach((item) => {
+                const { x, y, cx } = pos.get(item.id);
+                const isFocus = item.id === p.id;
+                const yrs = formatYears(item);
+                const fill = isFocus ? '#fff0f3' : '#fafafa';
+                const stroke = isFocus ? '#e11d48' : '#d8dee4';
+                const strokeW = isFocus ? '2' : '1.2';
+                const textFill = isFocus ? '#be123c' : '#1f2328';
+                const labelY = yrs ? y + 19 : y + 26;
+
+                nodes += `
+                    <g class="svg-tree-node${isFocus ? ' is-focus' : ''}" data-id="${item.id}" role="button" tabindex="0">
+                        <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"/>
+                        <text x="${cx}" y="${labelY}" text-anchor="middle" font-size="11.5" font-weight="${isFocus ? '700' : '600'}" fill="${textFill}">${escapeHtml(truncateLabel(item.name, 17))}</text>
+                        ${yrs ? `<text x="${cx}" y="${y + 34}" text-anchor="middle" font-size="9.5" fill="#59636e">${escapeHtml(yrs)}</text>` : ''}
+                    </g>
+                `;
+            });
+        });
+
+        const notes = [];
+        const midRow = rows.find((r) => r.key === 'mid');
+        const kidRow = rows.find((r) => r.key === 'kids');
+        if (midRow && midRow.extraSibs) notes.push(`+${midRow.extraSibs} more siblings listed below`);
+        if (kidRow && kidRow.extraKids) notes.push(`+${kidRow.extraKids} more children listed below`);
+
+        return `
+            <div class="visual-tree-wrap">
+                <div class="visual-tree-head">
+                    <h3>Interactive Family Diagram</h3>
+                    <span>Click any box to walk the tree</span>
+                </div>
+                <div class="visual-tree-scroll">
+                    <svg class="visual-tree-svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Visual family tree around ${escapeHtml(p.name)}">
+                        ${edges}
+                        ${nodes}
+                    </svg>
+                </div>
+                ${notes.length ? `<p class="visual-tree-note">${escapeHtml(notes.join(' · '))}</p>` : ''}
+            </div>
+        `;
+    }
+
     function renderPersonDetail(id) {
         const detailEl = document.getElementById('ancestry-detail');
         const p = byId.get(id);
@@ -142,9 +267,12 @@
         const generation = ancestors.length;
         const descCount = countDescendants(id);
         const parent = p.parentId ? byId.get(p.parentId) : null;
+        const grandparent = parent && parent.parentId ? byId.get(parent.parentId) : null;
         const siblings = p.siblings.map((sid) => byId.get(sid)).filter(Boolean);
         const children = p.children.map((cid) => byId.get(cid)).filter(Boolean);
         const yrs = formatYears(p);
+
+        const visualTreeHtml = renderVisualSvgTree(p, parent, grandparent, siblings, children);
 
         const lineageHtml = ancestors
             .map((anc, idx) => {
@@ -229,6 +357,9 @@
                 <div class="person-hero-top">
                     <h2>${escapeHtml(p.name)}</h2>
                     <span class="gen-badge">Generation ${generation}</span>
+                    <button type="button" class="copy-link-btn" id="copy-person-link" data-person-id="${p.id}" title="Copy direct link to ${escapeHtml(p.name)}">
+                        <i class="fas fa-link" aria-hidden="true"></i> <span>Copy Link</span>
+                    </button>
                 </div>
                 <div class="person-meta">
                     ${yrs ? `<span><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(yrs)}</span>` : ''}
@@ -236,6 +367,7 @@
                     ${descCount ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${descCount} descendants</span>` : ''}
                 </div>
             </div>
+            ${visualTreeHtml}
             <div class="rel-sections">
                 ${parentHtml}
                 ${siblingsHtml}
@@ -243,6 +375,33 @@
                 ${subtreeHtml}
             </div>
         `;
+
+        const copyBtn = document.getElementById('copy-person-link');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+                const url = `${window.location.origin}${window.location.pathname}#id=${p.id}`;
+                try {
+                    await navigator.clipboard.writeText(url);
+                } catch {
+                    const ta = document.createElement('textarea');
+                    ta.value = url;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                const span = copyBtn.querySelector('span');
+                const icon = copyBtn.querySelector('i');
+                copyBtn.classList.add('is-copied');
+                if (span) span.textContent = 'Copied!';
+                if (icon) icon.className = 'fas fa-check';
+                setTimeout(() => {
+                    copyBtn.classList.remove('is-copied');
+                    if (span) span.textContent = 'Copy Link';
+                    if (icon) icon.className = 'fas fa-link';
+                }, 1800);
+            });
+        }
 
         // Update active highlight in directory
         document.querySelectorAll('.ancestry-name-btn.is-selected').forEach((el) => el.classList.remove('is-selected'));
@@ -353,28 +512,131 @@
         });
     }
 
-    function setupTabs() {
+    function renderTimeline(people) {
+        const barsEl = document.getElementById('timeline-bars');
+        const erasEl = document.getElementById('timeline-eras');
+        if (!barsEl || !erasEl) return;
+
+        const dated = people
+            .map((p) => {
+                const m = (p.born || '').match(/\d{4}/);
+                return m ? { ...p, year: Number(m[0]) } : null;
+            })
+            .filter((p) => p && p.year >= 1640 && p.year <= 2020);
+
+        // 25-year buckets from 1640 to 2000
+        const buckets = [];
+        for (let y = 1640; y < 2000; y += 25) {
+            const count = dated.filter((p) => p.year >= y && p.year < y + 25).length;
+            buckets.push({ start: y, end: y + 24, count });
+        }
+        const maxCount = Math.max(...buckets.map((b) => b.count), 1);
+
+        barsEl.innerHTML = buckets
+            .map((b) => {
+                const pct = b.count ? Math.max(6, Math.round((b.count / maxCount) * 100)) : 2;
+                return `
+                    <div class="tl-bar-col" title="${b.start}–${b.end}: ${b.count} recorded births">
+                        <span class="tl-bar-count">${b.count || ''}</span>
+                        <div class="tl-bar-track">
+                            <div class="tl-bar-fill${b.count ? '' : ' is-empty'}" style="height:${pct}%"></div>
+                        </div>
+                        <span class="tl-bar-year">${b.start}</span>
+                    </div>
+                `;
+            })
+            .join('');
+
+        const ERAS = [
+            {
+                range: [1640, 1752],
+                label: '1645 – 1752',
+                title: 'Mughal Kashmir',
+                context: 'Emperor Aurangzeb rules Delhi (1658–1707) and Governor Muzafar Khan governs Kashmir (1690–1692), as noted directly in the top-left historical box of the family scroll.'
+            },
+            {
+                range: [1753, 1845],
+                label: '1753 – 1845',
+                title: 'Afghan & Sikh Eras in Kashmir',
+                context: 'Generations 5–7 expand the Munshi family tree across Kashmir during the Durrani and Sikh Empire periods.'
+            },
+            {
+                range: [1846, 1946],
+                label: '1846 – 1946',
+                title: 'Dogra Princely State & Beginning of the Scroll',
+                context: 'In 1924, Dina Nath Munshi (s/o Aftab Joo Munshi) begins his 60-year research effort to document every branch of the family on parchment.'
+            },
+            {
+                range: [1947, 1984],
+                label: '1947 – 1984',
+                title: 'Post-Independence India',
+                context: 'The largest recorded wave of births across generations 10–12; Dina Nath Munshi completes the parchment scroll in 1984 and signs it on 1 March 1985.'
+            },
+            {
+                range: [1985, 2025],
+                label: '1985 – Present',
+                title: 'Modern Generation & Digital Preservation',
+                context: 'Sunil Munshi furthers the family manuscript into digital form; Generation 13 carries the lineage forward into the modern diaspora.'
+            }
+        ];
+
+        erasEl.innerHTML = ERAS.map((era) => {
+            const members = dated
+                .filter((p) => p.year >= era.range[0] && p.year <= era.range[1])
+                .sort((a, b) => a.year - b.year);
+            const sample = members.slice(0, 10);
+            const more = Math.max(0, members.length - sample.length);
+
+            return `
+                <article class="era-card">
+                    <div class="era-marker">
+                        <span class="era-years">${era.label}</span>
+                        <span class="era-count">${members.length} recorded</span>
+                    </div>
+                    <div class="era-body">
+                        <h3>${era.title}</h3>
+                        <p>${era.context}</p>
+                        <div class="era-people">
+                            ${sample
+                                .map(
+                                    (m) => `
+                                <button type="button" class="era-person-chip" data-jump-person="${m.id}">
+                                    ${escapeHtml(m.name)} <span>(${m.year})</span>
+                                </button>
+                            `
+                                )
+                                .join('')}
+                            ${more ? `<span class="era-more">+${more} more</span>` : ''}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function switchToTab(target) {
         const tabs = document.querySelectorAll('.ancestry-tab');
         const panels = {
             explorer: document.getElementById('tab-explorer'),
+            timeline: document.getElementById('tab-timeline'),
             scrolls: document.getElementById('tab-scrolls')
         };
+        tabs.forEach((t) => {
+            const active = t.dataset.tab === target;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+            if (panel) panel.classList.toggle('hide', key !== target);
+        });
+        if (target === 'scrolls' && window._initScrollPanorama) {
+            requestAnimationFrame(window._initScrollPanorama);
+        }
+    }
 
-        tabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                const target = tab.dataset.tab;
-                tabs.forEach((t) => {
-                    const active = t === tab;
-                    t.classList.toggle('is-active', active);
-                    t.setAttribute('aria-selected', String(active));
-                });
-                Object.entries(panels).forEach(([key, panel]) => {
-                    panel.classList.toggle('hide', key !== target);
-                });
-                if (target === 'scrolls' && window._initScrollPanorama) {
-                    requestAnimationFrame(window._initScrollPanorama);
-                }
-            });
+    function setupTabs() {
+        document.querySelectorAll('.ancestry-tab').forEach((tab) => {
+            tab.addEventListener('click', () => switchToTab(tab.dataset.tab));
         });
     }
 
@@ -417,6 +679,18 @@
         selectedId = startId;
         renderDirectory();
         renderPersonDetail(startId);
+        renderTimeline(data.people);
+
+        // Quick-start & timeline jump-to-person buttons
+        document.addEventListener('click', (e) => {
+            const jumpBtn = e.target.closest('[data-jump-person]');
+            if (!jumpBtn) return;
+            const id = Number(jumpBtn.dataset.jumpPerson);
+            if (!byId.has(id)) return;
+            switchToTab('explorer');
+            renderPersonDetail(id);
+            document.getElementById('ancestry-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
 
         // Search handler
         const searchInput = document.getElementById('ancestry-search');

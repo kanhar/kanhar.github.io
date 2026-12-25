@@ -681,6 +681,324 @@ main,
     color: var(--color-text);
 }
 
+/* Quick-Start Chips */
+.ancestry-quickstart {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+}
+
+.qs-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-muted);
+    margin-right: 0.2rem;
+}
+
+.qs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    transition: border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.qs-chip i {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+}
+
+.qs-chip span {
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+}
+
+.qs-chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(225, 29, 72, 0.08);
+}
+
+/* Copy Link Button */
+.copy-link-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    background: var(--color-sidebar);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.copy-link-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: #fff;
+}
+
+.copy-link-btn.is-copied {
+    border-color: #16a34a;
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+/* Visual SVG Family Tree */
+.visual-tree-wrap {
+    margin: 1.25rem 0 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fcfcfd;
+    overflow: hidden;
+}
+
+.visual-tree-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-sidebar);
+}
+
+.visual-tree-head h3 {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.visual-tree-head span {
+    font-size: 0.76rem;
+    color: var(--color-muted);
+}
+
+.visual-tree-scroll {
+    overflow-x: auto;
+    padding: 0.5rem 0.25rem;
+}
+
+.visual-tree-svg {
+    display: block;
+    margin: 0 auto;
+    font-family: var(--font-body);
+}
+
+.svg-tree-node {
+    cursor: pointer;
+}
+
+.svg-tree-node rect {
+    transition: stroke 0.15s ease, fill 0.15s ease;
+}
+
+.svg-tree-node:hover rect {
+    stroke: var(--color-accent);
+    fill: #fff5f7;
+}
+
+.visual-tree-note {
+    font-size: 0.76rem;
+    color: var(--color-muted);
+    text-align: center;
+    padding: 0 0.75rem 0.65rem;
+}
+
+/* Historical Timeline Tab */
+.timeline-chart-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.timeline-chart-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-chart-head p {
+    font-size: 0.88rem;
+    color: var(--color-muted);
+    margin-bottom: 1.25rem;
+}
+
+.timeline-bars {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(30px, 1fr));
+    gap: 0.45rem;
+    align-items: end;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.tl-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.tl-bar-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-muted);
+    min-height: 1rem;
+}
+
+.tl-bar-track {
+    width: 100%;
+    height: 110px;
+    display: flex;
+    align-items: flex-end;
+    background: #f8fafc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tl-bar-fill {
+    width: 100%;
+    background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+    border-radius: 4px 4px 0 0;
+    transition: opacity 0.2s ease;
+}
+
+.tl-bar-fill.is-empty {
+    background: #e2e8f0;
+}
+
+.tl-bar-col:hover .tl-bar-fill {
+    opacity: 0.85;
+}
+
+.tl-bar-year {
+    font-size: 0.68rem;
+    color: var(--color-muted);
+}
+
+.timeline-eras {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    position: relative;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-border);
+}
+
+.era-card {
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 1.25rem 1.4rem;
+}
+
+.era-card::before {
+    content: '';
+    position: absolute;
+    left: -1.68rem;
+    top: 1.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--color-border);
+}
+
+.era-marker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.era-years {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+}
+
+.era-count {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    background: var(--color-sidebar);
+    border: 1px solid var(--color-border);
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+}
+
+.era-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+}
+
+.era-body p {
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    margin-bottom: 0.85rem;
+}
+
+.era-people {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.era-person-chip {
+    background: var(--color-sidebar);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--color-text);
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.era-person-chip span {
+    color: var(--color-muted);
+}
+
+.era-person-chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.era-more {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    padding-left: 0.25rem;
+}
+
 .ancestry-tabs {
     display: flex;
     gap: 0.5rem;
@@ -806,6 +1124,7 @@ main,
     border-radius: var(--radius);
     background: #fff;
     padding: 1.5rem 1.75rem;
+    min-width: 0;
 }
 
 .lineage-bar {
