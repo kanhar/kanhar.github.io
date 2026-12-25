@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="60%" stop-color="#f6efe4"/>
+      <stop offset="100%" stop-color="#efe3d2"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#451a03" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#parchment)"/>
+  <rect x="28" y="28" width="744" height="544" rx="14" fill="none" stroke="#dccab2" stroke-width="1.5"/>
+  <rect x="38" y="38" width="724" height="524" rx="10" fill="none" stroke="#e8dccb" stroke-width="1"/>
+
+  <!-- Subtle heritage tree connectors -->
+  <g stroke="#c8b094" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M400 172 V216"/>
+    <path d="M400 216 C400 240, 230 232, 230 264"/>
+    <path d="M400 216 V264"/>
+    <path d="M400 216 C400 240, 570 232, 570 264"/>
+    <path d="M230 322 C230 350, 155 344, 155 376"/>
+    <path d="M230 322 C230 350, 305 344, 305 376"/>
+    <path d="M400 322 V376"/>
+    <path d="M570 322 C570 350, 495 344, 495 376"/>
+    <path d="M570 322 C570 350, 645 344, 645 376"/>
+  </g>
+  <!-- Highlighted main lineage line -->
+  <path d="M400 172 V376" stroke="#e11d48" stroke-width="2.6" fill="none" opacity="0.85"/>
+
+  <!-- Top Founder Node -->
+  <g transform="translate(248, 102)" filter="url(#cardShadow)">
+    <rect width="304" height="70" rx="12" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+    <text x="152" y="31" text-anchor="middle" font-family="Georgia, 'Noto Serif', serif" font-size="19" font-weight="700" fill="#1f2328">Anand Joo Tikoo</text>
+    <text x="152" y="53" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#9f1239">1645 – 1710 · Kashmir</text>
+  </g>
+
+  <!-- Gen 2-3 Nodes -->
+  <g filter="url(#cardShadow)">
+    <rect x="160" y="264" width="140" height="58" rx="10" fill="#ffffff" stroke="#d6c5ae" stroke-width="1.5"/>
+    <text x="230" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3b2f24">BolChand</text>
+    <text x="230" y="308" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#7c6a58">Branch I</text>
+
+    <rect x="322" y="264" width="156" height="58" rx="10" fill="#fff5f7" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="400" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="700" fill="#9f1239">Bhawani Das</text>
+    <text x="400" y="308" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#9f1239">1710 – 1775</text>
+
+    <rect x="500" y="264" width="140" height="58" rx="10" fill="#ffffff" stroke="#d6c5ae" stroke-width="1.5"/>
+    <text x="570" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3b2f24">Jai Ram</text>
+    <text x="570" y="308" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#7c6a58">Branch III</text>
+  </g>
+
+  <!-- Leaf generation nodes -->
+  <g>
+    <circle cx="155" cy="382" r="9" fill="#ffffff" stroke="#c8b094" stroke-width="2"/>
+    <circle cx="305" cy="382" r="9" fill="#ffffff" stroke="#c8b094" stroke-width="2"/>
+    <circle cx="400" cy="382" r="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.4"/>
+    <circle cx="495" cy="382" r="9" fill="#ffffff" stroke="#c8b094" stroke-width="2"/>
+    <circle cx="645" cy="382" r="9" fill="#ffffff" stroke="#c8b094" stroke-width="2"/>
+  </g>
+
+  <!-- Footer Title Banner -->
+  <text x="400" y="472" text-anchor="middle" font-family="Georgia, 'Noto Serif', serif" font-size="26" font-weight="700" fill="#292018">The Munshi Family</text>
+  <text x="400" y="504" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6" fill="#7c6a58">13 GENERATIONS  ·  416 INDIVIDUALS  ·  1645 – PRESENT</text>
+</svg>

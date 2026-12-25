@@ -207,7 +207,7 @@
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
-            if (headerEl) headerEl.innerHTML = renderBreadcrumbs(page, title, levelA, null);
+            if (headerEl) headerEl.innerHTML = prefixCrumb + renderBreadcrumbs(page, title, levelA, null);
 
             let cardsHtml = '';
 
@@ -348,7 +348,7 @@
         );
     }
 
-    function renderEmbedPage({ page, title, data, embedType }) {
+    function renderEmbedPage({ page, title, data, embedType, parentCrumb }) {
         const params = new URLSearchParams(window.location.search);
         const levelA = params.get('levelA');
 
@@ -356,11 +356,15 @@
         const leafSection = document.getElementById('generic-container');
         const entries = Object.entries(data);
 
+        const prefixCrumb = parentCrumb
+            ? `<a href="${parentCrumb.href}">${escapeHtml(parentCrumb.label)}</a><span class="crumb-sep" aria-hidden="true">/</span>`
+            : '';
+
         if (!levelA) {
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
-            if (headerEl) headerEl.innerHTML = renderBreadcrumbs(page, title, null, null);
+            if (headerEl) headerEl.innerHTML = prefixCrumb + renderBreadcrumbs(page, title, null, null);
 
             const grid = document.createElement('div');
             grid.className = 'card-grid';
@@ -389,7 +393,7 @@
             const descEl = leafSection.querySelector('.generic-description');
             const container = leafSection.querySelector('.generic-leaf-container');
 
-            if (headerEl) headerEl.innerHTML = renderBreadcrumbs(page, title, levelA, null);
+            if (headerEl) headerEl.innerHTML = prefixCrumb + renderBreadcrumbs(page, title, levelA, null);
 
             const found = entries.find(([name]) => name === levelA);
             if (!found) {
@@ -448,7 +452,7 @@
                 grid.innerHTML = groups
                     .map((g, idx) => {
                         const loading = idx < 8 ? 'eager' : 'lazy';
-                        const href = buildUrl(page, { levelA: g.country });
+                        const href = g.href ? g.href : buildUrl(page, { levelA: g.country });
                         const badge = g.count > 1 ? `<small class="card-count">${g.count}</small>` : '';
                         return `
                             <a href="${href}" class="card-item">
@@ -485,7 +489,7 @@
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
-            if (headerEl) headerEl.innerHTML = renderBreadcrumbs(page, title, levelA, null);
+            if (headerEl) headerEl.innerHTML = prefixCrumb + renderBreadcrumbs(page, title, levelA, null);
             container.insertAdjacentHTML(
                 'beforeend',
                 `<p class="empty-state">No entries found for "${escapeHtml(levelA)}". <a href="${page}">Back to ${escapeHtml(title)}</a></p>`

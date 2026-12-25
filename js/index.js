@@ -17,11 +17,7 @@ const HOME_ITEMS = {
     },
     "Ancestry": {
         "Link": "ancestry.html",
-        "Images": ["ancestry/ThumbNail2.webp"]
-    },
-    "Video": {
-        "Link": "video.html",
-        "Images": ["img/videoSpillianShort.jpg"]
+        "Images": ["img/ancestry-cover.svg"]
     },
     "Carpentry": {
         "Link": "carpentry.html",

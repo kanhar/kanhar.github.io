@@ -13,7 +13,8 @@ const VIDEO_DATA = {
 
 SiteGallery.renderEmbedPage({
     page: "video.html",
-    title: "Video",
+    title: "Wedding",
     embedType: "video",
+    parentCrumb: { label: "Travel", href: "travel.html" },
     data: VIDEO_DATA
 });

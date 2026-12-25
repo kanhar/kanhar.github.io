@@ -5,7 +5,6 @@
         { label: 'Travel', path: 'travel.html' },
         { label: 'Food', path: 'food.html' },
         { label: 'Startups', path: 'startups.html' },
-        { label: 'Video', path: 'video.html' },
         { label: 'Blog', path: 'blog.html' },
         { label: 'Ancestry', path: 'ancestry.html' },
         { label: 'Carpentry', path: 'carpentry.html' }
@@ -38,6 +37,7 @@
     function isNavActive(itemPath) {
         const path = window.location.pathname.toLowerCase();
         if (itemPath === 'blog.html' && path.includes('/blog/')) return true;
+        if (itemPath === 'travel.html' && path.endsWith('/video.html')) return true;
         return path.endsWith('/' + itemPath.toLowerCase()) || path === itemPath.toLowerCase();
     }
 
