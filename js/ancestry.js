@@ -252,51 +252,6 @@
         }
     }
 
-    function renderScrolls(scrolls) {
-        const grid = document.getElementById('ancestry-scroll-grid');
-        if (!grid) return;
-
-        grid.innerHTML = scrolls
-            .map((src, idx) => {
-                const label = `Scroll Part ${idx + 1}`;
-                const loading = idx < 6 ? 'eager' : 'lazy';
-                return `
-                    <a href="${src}" class="card-item scroll-card" data-index="${idx}">
-                        <div class="card-media">
-                            <img src="${src}" alt="${label}" loading="${loading}" decoding="async">
-                        </div>
-                        <div class="card-label">
-                            <span>${label}</span>
-                        </div>
-                    </a>
-                `;
-            })
-            .join('');
-
-        grid.querySelectorAll('img').forEach((img) => {
-            if (img.complete && img.naturalWidth > 0) img.classList.add('is-loaded');
-            else img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
-        });
-
-        // Reuse the site lightbox for full-size manuscript viewing
-        const items = scrolls.map((src, idx) => ({
-            src,
-            isVideo: false,
-            alt: `Original Manuscript — Scroll Part ${idx + 1}`
-        }));
-
-        grid.querySelectorAll('.scroll-card').forEach((card, idx) => {
-            card.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (window.SiteGallery && window.SiteGallery.openLightbox) {
-                    window.SiteGallery.openLightbox(items, idx);
-                } else {
-                    window.open(items[idx].src, '_blank', 'noopener');
-                }
-            });
-        });
-    }
-
     function setupPanoramaViewer() {
         const viewport = document.getElementById('panorama-viewport');
         const img = document.getElementById('panorama-img');
@@ -452,7 +407,7 @@
             <span class="stat-pill"><strong>${allPeople.length}</strong> Named Individuals</span>
             <span class="stat-pill"><strong>${maxGen}</strong> Generations</span>
             <span class="stat-pill"><strong>1645</strong> Earliest Record</span>
-            <span class="stat-pill"><strong>${data.scrolls.length}</strong> Manuscript Scrolls</span>
+            <span class="stat-pill"><strong>1</strong> Stitched Scroll</span>
         `;
 
         // Initial person from hash (#id=151) or rootId (1 = Anand Joo Tikoo)
@@ -462,7 +417,6 @@
         selectedId = startId;
         renderDirectory();
         renderPersonDetail(startId);
-        renderScrolls(data.scrolls);
 
         // Search handler
         const searchInput = document.getElementById('ancestry-search');
