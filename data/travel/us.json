@@ -1,6 +1,6 @@
 {
   "Yellowstone & Montana": {
-    "Desc": "Jul 30 – Aug 3, 2018",
+    "Desc": "Yellowstone & Montana - Big sky country lives up to the advertisement, with enough wide-open horizon to make East Coast traffic feel like a distant rumor. In Yellowstone, the earth is visibly boiling, steaming, and bubbling right beneath the boardwalks while bison casually hold up traffic with zero regard for anyone's itinerary.",
     "Country": "US",
     "Images": [
       "media/US/YellowstoneMontana/image001.webp",
@@ -30,7 +30,7 @@
     ]
   },
   "Big Sur, CA": {
-    "Desc": "Feb 23 – 24, 2018",
+    "Desc": "Big Sur, California - Highway 1 hugging sheer cliffs where the Santa Lucia mountains drop straight into the Pacific, forcing you to pull over roughly every five minutes just to stare. No cell service, crashing surf, towering redwoods, and winding coastal roads that make the drive itself the entire point.",
     "Country": "US",
     "Images": [
       "media/US/BigSur/image001.webp",
@@ -47,7 +47,7 @@
     ]
   },
   "Friday Harbor, San Juan Island, WA": {
-    "Desc": "Jun 18 – 20, 2021",
+    "Desc": "Friday Harbor, San Juan Island - Starting the trip with a Washington State ferry gliding through the Salish Sea already sets the pace to island time. Quiet harbors, rugged cedar-lined bluffs, and sweeping views across the water where the biggest decision of the day is which cove to wander down next.",
     "Country": "US",
     "Images": [
       "media/US/FridayHarbor/image001.webp",
@@ -73,7 +73,7 @@
     ]
   },
   "Santa Fe, NM": {
-    "Desc": "Jun 14 – 15, 2020",
+    "Desc": "Santa Fe, New Mexico - Adobe walls, high-desert sun, and a city that takes its art, architecture, and green chile very seriously. Sitting at 7,000 feet in the Sangre de Cristo foothills, it has a rhythm and color palette completely unlike anywhere else in the country.",
     "Country": "US",
     "Images": [
       "media/US/SantaFe/image001.webp",
@@ -92,7 +92,7 @@
     ]
   },
   "Savannah, GA": {
-    "Desc": "Jan 3 – 9, 2021",
+    "Desc": "Savannah, Georgia - Live oaks draped in Spanish moss, twenty-two leafy squares laid out for aimless wandering, and historic facades that look straight out of another century. A remarkably walkable Southern city where good food, slow strolls, and a drink in hand are practically built into the urban planning.",
     "Country": "US",
     "Images": [
       "media/US/Savannah/image001.webp",
@@ -109,7 +109,7 @@
     ]
   },
   "Hood River & Columbia River Gorge, OR": {
-    "Desc": "Sep 5 – 27, 2020",
+    "Desc": "Hood River & the Columbia River Gorge - Where the river carves a massive green canyon between Oregon and Washington, waterfalls spill down basalt cliffs, and the wind blows steady enough to turn the water into a playground for kiteboarders. Add orchards, mountain views, and local cideries, and it is easy to see why people rarely leave after one visit.",
     "Country": "US",
     "Images": [
       "media/US/HoodRiver/image001.webp",
@@ -123,7 +123,7 @@
     ]
   },
   "San Francisco, CA": {
-    "Desc": "Feb 17 – 18, 2018",
+    "Desc": "San Francisco, California - Steep hills that double as a leg workout, Victorian row houses, cable cars clanging up the incline, and fog that rolls in over the Golden Gate on its own schedule. Every few blocks feels like stepping into a completely different neighborhood with its own microclimate to match.",
     "Country": "US",
     "Images": [
       "media/US/SanFrancisco/image001.webp",
@@ -138,7 +138,7 @@
     ]
   },
   "San Antonio, TX": {
-    "Desc": "Nov 2 – 3, 2019",
+    "Desc": "San Antonio, Texas - A city where deep Texas history meets the lively, winding paths of the River Walk right in the heart of downtown. Between the Spanish missions, colorful plazas, and some serious Tex-Mex, San Antonio wears its heritage lightly and knows how to show visitors a good time.",
     "Country": "US",
     "Images": [
       "media/US/SanAntonio/image001.webp",
@@ -160,7 +160,7 @@
     ]
   },
   "St. Augustine, FL": {
-    "Desc": "Dec 30, 2020 – Jan 2, 2021",
+    "Desc": "St. Augustine, Florida - Claiming the title of the oldest continuously inhabited European settlement in the US, complete with a centuries-old coquina stone fortress overlooking the bay. Cobblestone lanes, Spanish colonial courtyards, and coastal breezes made it a fitting place to ring in the New Year.",
     "Country": "US",
     "Images": [
       "media/US/StAugustine/image001.webp",
@@ -178,7 +178,7 @@
     ]
   },
   "Charleston, SC": {
-    "Desc": "Jan 10 – 16, 2021",
+    "Desc": "Charleston, South Carolina - Pastel row houses, wrought-iron gates, palmetto trees, and a harbor breeze that keeps you wandering well past your intended route. It is one of those rare American cities where the architecture, history, and lowcountry cooking all compete equally for your attention.",
     "Country": "US",
     "Images": [
       "media/US/Charleston/image001.webp",
@@ -195,7 +195,7 @@
     ]
   },
   "Olympic Peninsula, WA": {
-    "Desc": "Aug 27, 2021 – Nov 24, 2023",
+    "Desc": "Olympic Peninsula, Washington - Few places let you go from mossy temperate rainforest to rugged sea-stack beaches and alpine ridges in the same afternoon. Moody, green, and gloriously wild — the kind of corner of the Pacific Northwest that keeps pulling us back across different seasons.",
     "Country": "US",
     "Images": [
       "media/US/OlympicPeninsula/image001.webp",
@@ -215,7 +215,7 @@
     ]
   },
   "Block Island, RI": {
-    "Desc": "Dec 20, 2015 – Apr 24, 2021",
+    "Desc": "Block Island, Rhode Island - A short ferry ride off the Rhode Island coast that feels a world away from the mainland, with dramatic clay bluffs, historic lighthouses, and miles of stone-walled trails. Whether in crisp winter air or spring sunshine, it is an easy favorite to keep coming back to.",
     "Country": "US",
     "Images": [
       "media/US/BlockIsland/image001.webp",
@@ -232,7 +232,7 @@
     ]
   },
   "Cannon Beach, OR": {
-    "Desc": "Sep 6, 2020 – Apr 2, 2022",
+    "Desc": "Cannon Beach, Oregon - Moody Pacific Northwest coastline at its finest, where Haystack Rock rises straight out of the surf like it has been posing for postcards for a few million years. Between the mist rolling off the ocean, tide pools at low tide, and a town that refuses to rush anything, it is hard to imagine a better stretch of Oregon coast.",
     "Country": "US",
     "Images": [
       "media/US/CannonBeach/image001.webp",
