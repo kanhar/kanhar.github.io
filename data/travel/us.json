@@ -16,7 +16,10 @@
       "media/US/Albuquerque/image011.webp",
       "media/US/Albuquerque/image012.webp",
       "media/US/Albuquerque/image013.webp",
-      "media/US/Albuquerque/image014.webp"
+      "media/US/Albuquerque/image014.webp",
+      "media/CarolynEnrichments/US_Albuquerque/image001.webp",
+      "media/CarolynEnrichments/US_Albuquerque/image002.webp",
+      "media/CarolynEnrichments/US_Albuquerque/image003.webp"
     ]
   },
   "Little Compton & Sakonnet Point, RI": {
@@ -45,7 +48,11 @@
       "media/US/AcadiaNationalPark/image002.webp",
       "media/US/AcadiaNationalPark/image003.webp",
       "media/US/AcadiaNationalPark/image004.webp",
-      "media/US/AcadiaNationalPark/image005.webp"
+      "media/US/AcadiaNationalPark/image005.webp",
+      "media/CarolynEnrichments/US_Acadia/image001.webp",
+      "media/CarolynEnrichments/US_Acadia/image002.webp",
+      "media/CarolynEnrichments/US_Acadia/image003.webp",
+      "media/CarolynEnrichments/US_Acadia/image004.webp"
     ]
   },
   "Yellowstone & Montana": {
@@ -75,7 +82,10 @@
       "media/US/YellowstoneMontana/image021.webp",
       "media/US/YellowstoneMontana/image022.webp",
       "media/US/YellowstoneMontana/image023.webp",
-      "media/US/YellowstoneMontana/image024.webp"
+      "media/US/YellowstoneMontana/image024.webp",
+      "media/CarolynEnrichments/US_Yellowstone/video001.webm",
+      "media/CarolynEnrichments/US_Yellowstone/image001.webp",
+      "media/CarolynEnrichments/US_Yellowstone/image002.webp"
     ]
   },
   "Big Sur, CA": {
@@ -154,7 +164,10 @@
       "media/US/Savannah/image008.webp",
       "media/US/Savannah/image009.webp",
       "media/US/Savannah/image010.webp",
-      "media/US/Savannah/image011.webp"
+      "media/US/Savannah/image011.webp",
+      "media/CarolynEnrichments/US_Savannah/image001.webp",
+      "media/CarolynEnrichments/US_Savannah/image002.webp",
+      "media/CarolynEnrichments/US_Savannah/image003.webp"
     ]
   },
   "Hood River & Columbia River Gorge, OR": {
@@ -168,7 +181,10 @@
       "media/US/HoodRiver/image005.webp",
       "media/US/HoodRiver/image006.webp",
       "media/US/HoodRiver/image007.webp",
-      "media/US/HoodRiver/image008.webp"
+      "media/US/HoodRiver/image008.webp",
+      "media/CarolynEnrichments/US_Hood_River/image001.webp",
+      "media/CarolynEnrichments/US_Hood_River/image002.webp",
+      "media/CarolynEnrichments/US_Hood_River/image003.webp"
     ]
   },
   "San Francisco, CA": {
@@ -205,7 +221,10 @@
       "media/US/SanAntonio/image013.webp",
       "media/US/SanAntonio/image014.webp",
       "media/US/SanAntonio/image015.webp",
-      "media/US/SanAntonio/image016.webp"
+      "media/US/SanAntonio/image016.webp",
+      "media/CarolynEnrichments/US_San_Antonio/image001.webp",
+      "media/CarolynEnrichments/US_San_Antonio/image002.webp",
+      "media/CarolynEnrichments/US_San_Antonio/image003.webp"
     ]
   },
   "St. Augustine, FL": {
@@ -223,7 +242,10 @@
       "media/US/StAugustine/image009.webp",
       "media/US/StAugustine/image010.webp",
       "media/US/StAugustine/image011.webp",
-      "media/US/StAugustine/image012.webp"
+      "media/US/StAugustine/image012.webp",
+      "media/CarolynEnrichments/US_St_Augustine/image001.webp",
+      "media/CarolynEnrichments/US_St_Augustine/image002.webp",
+      "media/CarolynEnrichments/US_St_Augustine/image003.webp"
     ]
   },
   "Charleston, SC": {
@@ -240,7 +262,10 @@
       "media/US/Charleston/image008.webp",
       "media/US/Charleston/image009.webp",
       "media/US/Charleston/image010.webp",
-      "media/US/Charleston/image011.webp"
+      "media/US/Charleston/image011.webp",
+      "media/CarolynEnrichments/US_Charleston/image001.webp",
+      "media/CarolynEnrichments/US_Charleston/image002.webp",
+      "media/CarolynEnrichments/US_Charleston/image003.webp"
     ]
   },
   "Olympic Peninsula, WA": {
@@ -260,7 +285,10 @@
       "media/US/OlympicPeninsula/image011.webp",
       "media/US/OlympicPeninsula/image012.webp",
       "media/US/OlympicPeninsula/image013.webp",
-      "media/US/OlympicPeninsula/image014.webp"
+      "media/US/OlympicPeninsula/image014.webp",
+      "media/CarolynEnrichments/US_Olympic_Peninsula/image001.webp",
+      "media/CarolynEnrichments/US_Olympic_Peninsula/image002.webp",
+      "media/CarolynEnrichments/US_Olympic_Peninsula/image003.webp"
     ]
   },
   "Block Island, RI": {
@@ -277,7 +305,9 @@
       "media/US/BlockIsland/image008.webp",
       "media/US/BlockIsland/image009.webp",
       "media/US/BlockIsland/image010.webp",
-      "media/US/BlockIsland/image011.webp"
+      "media/US/BlockIsland/image011.webp",
+      "media/CarolynEnrichments/US_Block_Island/image001.webp",
+      "media/CarolynEnrichments/US_Block_Island/image002.webp"
     ]
   },
   "Cannon Beach, OR": {
@@ -304,7 +334,10 @@
       "media/US/CannonBeach/image018.webp",
       "media/US/CannonBeach/image019.webp",
       "media/US/CannonBeach/image020.webp",
-      "media/US/CannonBeach/image021.webp"
+      "media/US/CannonBeach/image021.webp",
+      "media/CarolynEnrichments/US_Cannon_Beach/image001.webp",
+      "media/CarolynEnrichments/US_Cannon_Beach/image002.webp",
+      "media/CarolynEnrichments/US_Cannon_Beach/image003.webp"
     ]
   },
   "Pagosa Springs, Colorado": {
@@ -318,7 +351,9 @@
       "media/202006/103984776_605588226737739_40199824627278749_n_17856188165043156.webp",
       "media/202006/104201170_168528338131278_5668107700073486087_n_17848673672154086.webp",
       "media/202006/103727465_265028601399765_261472428109840270_n_17887572931582164.webp",
-      "media/202006/103742037_277086230018169_4360900500208756887_n_17868573094817131.webp"
+      "media/202006/103742037_277086230018169_4360900500208756887_n_17868573094817131.webp",
+      "media/CarolynEnrichments/US_Pagosa_Springs/image001.webp",
+      "media/CarolynEnrichments/US_Pagosa_Springs/image002.webp"
     ]
   },
   "Twin Falls, Idaho": {
@@ -334,7 +369,10 @@
       "media/202006/104057215_133060775070303_4670667517972175779_n_17869086958841088.webp",
       "media/202006/104417750_151767823086214_225062124950818407_n_17849090876133008.webp",
       "media/202006/104354290_1106589833057352_8495259473274209064_n_17927212834402319.webm",
-      "media/202006/104409328_149575386647070_3775066328605472271_n_17865902761883214.webp"
+      "media/202006/104409328_149575386647070_3775066328605472271_n_17865902761883214.webp",
+      "media/CarolynEnrichments/US_Twin_Falls/image001.webp",
+      "media/CarolynEnrichments/US_Twin_Falls/image002.webp",
+      "media/CarolynEnrichments/US_Twin_Falls/video001.webm"
     ]
   },
   "Moab, Utah": {
@@ -351,7 +389,10 @@
       "media/202006/82313244_134930541545947_2891182724464177860_n_17917481560428729.webp",
       "media/202006/104110213_602170493745087_3702493624382649144_n_17858695327999534.webm",
       "media/202006/MoabSpringVideoPic.webp",
-      "media/202006/83434095_115340726671533_6357745017620218384_n_17967416566312892.webp"
+      "media/202006/83434095_115340726671533_6357745017620218384_n_17967416566312892.webp",
+      "media/CarolynEnrichments/US_Moab/image001.webp",
+      "media/CarolynEnrichments/US_Moab/image002.webp",
+      "media/CarolynEnrichments/US_Moab/image003.webp"
     ]
   },
   "Truth or Consequences, New Mexico": {
@@ -363,7 +404,8 @@
       "media/202006/104109251_971434699972832_6275165988418815589_n_17880567406649780.webp",
       "media/202006/103478666_2636760593260926_7113448627090549025_n_18024054451274299.webp",
       "media/202006/103539759_940312736431236_2225974767703446193_n_18053195662245964.webp",
-      "media/202006/103656311_585074409099282_5070596972319268568_n_18032585482267105.webp"
+      "media/202006/103656311_585074409099282_5070596972319268568_n_18032585482267105.webp",
+      "media/CarolynEnrichments/US_Truth_or_Consequences/image001.webp"
     ]
   },
   "Portland, Maine": {
@@ -378,7 +420,10 @@
       "media/202006/104183033_105863001105069_7966916212636411470_n_17852496941092206.webp",
       "media/202006/103644554_831685507240620_6486460670342537557_n_17866734607851110.webp",
       "media/202006/81686146_163435335187095_5153935655341824612_n_18148822126049980.webp",
-      "media/202006/103373121_571268346907484_4736494685595497831_n_17855576537045511.webp"
+      "media/202006/103373121_571268346907484_4736494685595497831_n_17855576537045511.webp",
+      "media/CarolynEnrichments/US_Portland_ME/image001.webp",
+      "media/CarolynEnrichments/US_Portland_ME/image002.webp",
+      "media/CarolynEnrichments/US_Portland_ME/image003.webp"
     ]
   },
   "Marfa, Texas": {
@@ -394,7 +439,10 @@
       "media/202006/103323645_121605962909931_8009654101508031107_n_18106011733132788.webp",
       "media/202006/103159128_914851818982158_6303718603021961280_n_17846299967186257.webp",
       "media/202006/103460213_137495824614991_4885197151623659287_n_17855631044043948.webp",
-      "media/202006/103838854_567161550650105_6023169712846235868_n_18109983244191301.webp"
+      "media/202006/103838854_567161550650105_6023169712846235868_n_18109983244191301.webp",
+      "media/CarolynEnrichments/US_Marfa/image001.webp",
+      "media/CarolynEnrichments/US_Marfa/image002.webp",
+      "media/CarolynEnrichments/US_Marfa/image003.webp"
     ]
   },
   "New Orleans, Louisiana": {
@@ -410,7 +458,10 @@
       "media/201911/75223554_581132355968108_3048626788597330828_n_18014453584249455.webp",
       "media/201911/73154095_145329313541425_2918925203909329319_n_17860598449588990.webp",
       "media/201911/78384447_563380847795813_8785382099346430182_n_18026777092244205.webm",
-      "media/201911/75328495_548831729244853_2635986076244309674_n_17842617193833091.webp"
+      "media/201911/75328495_548831729244853_2635986076244309674_n_17842617193833091.webp",
+      "media/CarolynEnrichments/US_New_Orleans/video001.webm",
+      "media/CarolynEnrichments/US_New_Orleans/image001.webp",
+      "media/CarolynEnrichments/US_New_Orleans/image002.webp"
     ]
   },
   "Austin, Texas": {
@@ -458,7 +509,9 @@
       "media/201905/61754438_330264010999020_7052458741171745019_n_17855598037426590.webp",
       "media/201905/61032322_2269727456600422_4365096725940109301_n_18044788810139610.webp",
       "media/201905/61935246_865532410472871_7293109024876614430_n_17883947413358127.webp",
-      "media/201905/60606690_2407741096179324_112180299938844036_n_17949973093304715.webp"
+      "media/201905/60606690_2407741096179324_112180299938844036_n_17949973093304715.webp",
+      "media/CarolynEnrichments/US_Memphis/video001.webm",
+      "media/CarolynEnrichments/US_Memphis/image001.webp"
     ]
   },
   "Blue Ridge parkway, Asheville, North Carolina": {
@@ -475,7 +528,9 @@
       "media/201905/61077352_611828502630402_4921859501871987577_n_17967787510266688.webp",
       "media/201905/60823117_1223937291118396_3819765551489776710_n_18069521872049092.webp",
       "media/201905/62008862_844391515941825_1111196385495674338_n_18051779182116045.webp",
-      "media/201905/60142574_160949841614550_2585813430577080227_n_17847176809454409.webp"
+      "media/201905/60142574_160949841614550_2585813430577080227_n_17847176809454409.webp",
+      "media/CarolynEnrichments/US_Asheville/image001.webp",
+      "media/CarolynEnrichments/US_Asheville/image002.webp"
     ]
   },
   "Shenandoah National Park, Virginia": {
@@ -515,7 +570,8 @@
       "media/201905/60801520_2298881677051605_4058772467402449184_n_17855880934420312.webp",
       "media/201905/61494184_206603836968841_6575240316129154726_n_17867775622376846.webp",
       "media/201905/60698115_167912760880497_1636611002820731991_n_17877179572369129.webp",
-      "media/201905/59758506_614322995711125_2915393556565365217_n_18064060639070524.webp"
+      "media/201905/59758506_614322995711125_2915393556565365217_n_18064060639070524.webp",
+      "media/CarolynEnrichments/US_Berkshires/image001.webp"
     ]
   },
   "Jamestown, Rhode Island": {

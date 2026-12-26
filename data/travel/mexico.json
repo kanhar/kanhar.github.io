@@ -12,7 +12,10 @@
       "media/201911/73372143_744263472718981_7507611266458635182_n_17863272610577527.webp",
       "media/201911/78573422_156010865759618_5446680648040604619_n_17883709312447163.webm",
       "media/201911/72649434_557370795063260_1055356422660640348_n_18115567180038566.webp",
-      "media/201911/70955127_648000912400855_7481916254336755763_n_17934558352325680.webp"
+      "media/201911/70955127_648000912400855_7481916254336755763_n_17934558352325680.webp",
+      "media/CarolynEnrichments/Mexico_Cozumel/image001.webp",
+      "media/CarolynEnrichments/Mexico_Cozumel/image002.webp",
+      "media/CarolynEnrichments/Mexico_Cozumel/image003.webp"
     ]
   },
   "Vallodolid, Mexico": {
@@ -61,7 +64,9 @@
       "media/201911/74842330_992073024481945_833347601999802176_n_17972547742293085.webp",
       "media/201911/74973329_786155998472195_2730112273584724874_n_18117032452048871.webp",
       "media/201911/73372170_150858496226345_1231374410882010020_n_18082002712083869.webp",
-      "media/201911/74332611_150390242913917_1715920137602605975_n_17889262132439100.webp"
+      "media/201911/74332611_150390242913917_1715920137602605975_n_17889262132439100.webp",
+      "media/CarolynEnrichments/Mexico_Merida/image001.webp",
+      "media/CarolynEnrichments/Mexico_Merida/image002.webp"
     ]
   },
   "Oaxaca, Mexico": {
@@ -83,7 +88,11 @@
       "media/201911/74657575_435294210516790_5022988900390109060_n_17856315340621507.webp",
       "media/201911/71921769_720151031805424_1278100658520232330_n_18037802530221623.webp",
       "media/201911/72181008_428929614722608_7251082399057117871_n_17843113141791397.webp",
-      "media/201911/72270220_416120479299357_977198002804479222_n_17938850035314553.webp"
+      "media/201911/72270220_416120479299357_977198002804479222_n_17938850035314553.webp",
+      "media/CarolynEnrichments/Mexico_Oaxaca/image001.webp",
+      "media/CarolynEnrichments/Mexico_Oaxaca/image002.webp",
+      "media/CarolynEnrichments/Mexico_Oaxaca/image003.webp",
+      "media/CarolynEnrichments/Mexico_Oaxaca/image004.webp"
     ]
   },
   "Mexico City, Mexico": {
@@ -118,7 +127,19 @@
       "media/201911/71884893_1466866870140034_152671306115999162_n_18117142567016140.webp",
       "media/201911/72787148_639328479805117_5172293430581071628_n_17843176387786525.webp",
       "media/201911/75523306_537973277039578_1632380800301113903_n_17919117442354956.webp",
-      "media/201911/73497443_1186746208175678_5255142039443071065_n_18037084942218324.webp"
+      "media/201911/73497443_1186746208175678_5255142039443071065_n_18037084942218324.webp",
+      "media/CarolynEnrichments/Mexico_Mexico_City/image001.webp",
+      "media/CarolynEnrichments/Mexico_Mexico_City/image002.webp",
+      "media/CarolynEnrichments/Mexico_Mexico_City/image003.webp"
+    ]
+  },
+  "Chichen Itza, Mexico": {
+    "Desc": "Chichen Itza, Mexico - Stepping out of the Yucatan jungle to face El Castillo rising from the limestone plain is a humbling reminder of just how sharp Mayan astronomy and engineering really were. Worth braving the heat and crowds to stand in the shadow of a thousand-year-old calendar built in stone.",
+    "Country": "Mexico",
+    "Images": [
+      "media/CarolynEnrichments/Mexico_Chichen_Itza/image001.webp",
+      "media/CarolynEnrichments/Mexico_Chichen_Itza/image002.webp",
+      "media/CarolynEnrichments/Mexico_Chichen_Itza/image003.webp"
     ]
   }
 }

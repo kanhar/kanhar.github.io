@@ -26,5 +26,13 @@
       "media/UAE/DubaiUAE/image021.webp",
       "media/UAE/DubaiUAE/image022.webp"
     ]
+  },
+  "Abu Dhabi, UAE": {
+    "Desc": "Abu Dhabi, UAE - Polished marble domes, sweeping desert light, and a noticeably calmer, grander pace than its flashier neighbor up the coast. Between the sheer scale of the Sheikh Zayed Grand Mosque and the quiet waterfront, Abu Dhabi makes a strong first impression.",
+    "Country": "UAE",
+    "Images": [
+      "media/CarolynEnrichments/UAE_Abu_Dhabi/image001.webp",
+      "media/CarolynEnrichments/UAE_Abu_Dhabi/image002.webp"
+    ]
   }
 }
