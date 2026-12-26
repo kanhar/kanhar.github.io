@@ -489,7 +489,7 @@
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
-            if (headerEl) headerEl.innerHTML = prefixCrumb + renderBreadcrumbs(page, title, levelA, null);
+            if (headerEl) headerEl.innerHTML = renderBreadcrumbs(page, title, levelA, null);
             container.insertAdjacentHTML(
                 'beforeend',
                 `<p class="empty-state">No entries found for "${escapeHtml(levelA)}". <a href="${page}">Back to ${escapeHtml(title)}</a></p>`
