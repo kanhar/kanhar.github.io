@@ -984,10 +984,10 @@
     }
 
     /* ============================================================
-       Moderated Family Contribution Modal (Firestore Write-Only Queue)
+       Moderated Family Contribution Modal (Cloud Run + Firestore + Email)
        ============================================================ */
-    const FIRESTORE_QUEUE_URL =
-        'https://firestore.googleapis.com/v1/projects/housememoir/databases/(default)/documents/ancestry_submissions';
+    const ANCESTRY_SUBMIT_URL =
+        'https://housememoir-api-pu5vvevdiq-uw.a.run.app/api/ancestry/submit';
 
     let pendingPhotoDataUrl = '';
 
@@ -1112,31 +1112,30 @@
             submitBtn.disabled = true;
             submitBtn.textContent = 'Submitting...';
 
-            const fields = {
-                mode: { stringValue: document.getElementById('contrib-mode').value },
-                targetId: { integerValue: String(document.getElementById('contrib-target-id').value) },
-                name: { stringValue: document.getElementById('contrib-name').value.trim() },
-                born: { stringValue: document.getElementById('contrib-born').value.trim() },
-                died: { stringValue: document.getElementById('contrib-died').value.trim() },
-                ref: { stringValue: document.getElementById('contrib-ref').value.trim() },
-                profileUrl: { stringValue: document.getElementById('contrib-profile').value.trim() },
-                submittedBy: { stringValue: document.getElementById('contrib-by').value.trim() },
-                contact: { stringValue: document.getElementById('contrib-contact').value.trim() },
-                status: { stringValue: 'pending' },
-                createdAt: { stringValue: new Date().toISOString() }
+            const targetId = Number(document.getElementById('contrib-target-id').value);
+            const targetPerson = byId.get(targetId);
+            const payload = {
+                mode: document.getElementById('contrib-mode').value,
+                targetId,
+                targetName: targetPerson ? targetPerson.name : '',
+                name: document.getElementById('contrib-name').value.trim(),
+                born: document.getElementById('contrib-born').value.trim(),
+                died: document.getElementById('contrib-died').value.trim(),
+                ref: document.getElementById('contrib-ref').value.trim(),
+                profileUrl: document.getElementById('contrib-profile').value.trim(),
+                submittedBy: document.getElementById('contrib-by').value.trim(),
+                contact: document.getElementById('contrib-contact').value.trim(),
+                photoDataUrl: pendingPhotoDataUrl || ''
             };
-            if (pendingPhotoDataUrl) {
-                fields.photoDataUrl = { stringValue: pendingPhotoDataUrl };
-            }
 
             try {
-                const res = await fetch(FIRESTORE_QUEUE_URL, {
+                const res = await fetch(ANCESTRY_SUBMIT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ fields })
+                    body: JSON.stringify(payload)
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                statusEl.textContent = 'Thank you! Your submission has been queued for review and will appear on the tree once approved.';
+                statusEl.textContent = 'Thank you! Your submission has been sent to Kanhar for review and will appear on the tree once approved.';
                 statusEl.className = 'contrib-status is-success';
                 form.reset();
                 pendingPhotoDataUrl = '';
