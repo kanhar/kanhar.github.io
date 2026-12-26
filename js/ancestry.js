@@ -1045,7 +1045,6 @@
             document.getElementById('contrib-context').textContent = 'Add a photo, LinkedIn profile, dates, or location — reviewed before publishing.';
             document.getElementById('contrib-name').value = p.name === '(Unnamed)' ? '' : p.name;
             document.getElementById('contrib-born').value = p.born || '';
-            document.getElementById('contrib-died').value = p.died || '';
             document.getElementById('contrib-ref').value = p.ref || '';
             document.getElementById('contrib-profile').value = p.profileUrl || '';
             if (p.photo) {
@@ -1120,7 +1119,7 @@
                 targetName: targetPerson ? targetPerson.name : '',
                 name: document.getElementById('contrib-name').value.trim(),
                 born: document.getElementById('contrib-born').value.trim(),
-                died: document.getElementById('contrib-died').value.trim(),
+                died: '',
                 ref: document.getElementById('contrib-ref').value.trim(),
                 profileUrl: document.getElementById('contrib-profile').value.trim(),
                 submittedBy: document.getElementById('contrib-by').value.trim(),
