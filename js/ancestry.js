@@ -128,6 +128,24 @@
         `;
     }
 
+    function getInitials(name) {
+        return String(name || '?')
+            .replace(/[^a-zA-Z\s]/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0].toUpperCase())
+            .join('') || '?';
+    }
+
+    function renderProfileLinkBtn(url) {
+        if (!url) return '';
+        const isLinkedIn = /linkedin\.com/i.test(url);
+        const icon = isLinkedIn ? 'fab fa-linkedin' : 'fas fa-globe';
+        const label = isLinkedIn ? 'LinkedIn' : 'Profile';
+        return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="profile-ext-btn" title="Open ${label}"><i class="${icon}" aria-hidden="true"></i> ${label}</a>`;
+    }
+
     function truncateLabel(str, maxLen) {
         return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
     }
@@ -356,20 +374,40 @@
             `
             : '';
 
+        const avatarHtml = p.photo
+            ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name)}" class="person-avatar-img">`
+            : `<span class="person-avatar-initials" aria-hidden="true">${escapeHtml(getInitials(p.name))}</span>`;
+
         detailEl.innerHTML = `
             <nav class="lineage-bar" aria-label="Ancestral lineage">${lineageHtml}</nav>
             <div class="person-hero">
                 <div class="person-hero-top">
-                    <h2>${escapeHtml(p.name)}</h2>
-                    <span class="gen-badge">Generation ${generation}</span>
-                    <button type="button" class="copy-link-btn" id="copy-person-link" data-person-id="${p.id}" title="Copy direct link to ${escapeHtml(p.name)}">
-                        <i class="fas fa-link" aria-hidden="true"></i> <span>Copy Link</span>
-                    </button>
-                </div>
-                <div class="person-meta">
-                    ${yrs ? `<span><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(yrs)}</span>` : ''}
-                    ${p.ref ? `<span><i class="fas fa-feather-alt" aria-hidden="true"></i> ${escapeHtml(p.ref)}</span>` : ''}
-                    ${descCount ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${descCount} descendants</span>` : ''}
+                    <div class="person-identity">
+                        <div class="person-avatar">${avatarHtml}</div>
+                        <div>
+                            <div class="person-name-line">
+                                <h2>${escapeHtml(p.name)}</h2>
+                                <span class="gen-badge">Generation ${generation}</span>
+                            </div>
+                            <div class="person-meta">
+                                ${yrs ? `<span><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(yrs)}</span>` : ''}
+                                ${p.ref ? `<span><i class="fas fa-feather-alt" aria-hidden="true"></i> ${escapeHtml(p.ref)}</span>` : ''}
+                                ${descCount ? `<span><i class="fas fa-users" aria-hidden="true"></i> ${descCount} descendants</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="person-hero-actions">
+                        ${renderProfileLinkBtn(p.profileUrl)}
+                        <button type="button" class="contrib-trigger-btn" data-open-contrib="add_child" data-target-id="${p.id}" title="Submit a new child under ${escapeHtml(p.name)}">
+                            <i class="fas fa-user-plus" aria-hidden="true"></i> Add Child
+                        </button>
+                        <button type="button" class="copy-link-btn" data-open-contrib="edit_person" data-target-id="${p.id}" title="Suggest photo, LinkedIn, or date update">
+                            <i class="fas fa-pen" aria-hidden="true"></i> Edit
+                        </button>
+                        <button type="button" class="copy-link-btn" id="copy-person-link" data-person-id="${p.id}" title="Copy direct link to ${escapeHtml(p.name)}">
+                            <i class="fas fa-link" aria-hidden="true"></i> <span>Copy Link</span>
+                        </button>
+                    </div>
                 </div>
             </div>
             ${visualTreeHtml}
@@ -945,9 +983,178 @@
         });
     }
 
+    /* ============================================================
+       Moderated Family Contribution Modal (Firestore Write-Only Queue)
+       ============================================================ */
+    const FIRESTORE_QUEUE_URL =
+        'https://firestore.googleapis.com/v1/projects/housememoir/databases/(default)/documents/ancestry_submissions';
+
+    let pendingPhotoDataUrl = '';
+
+    function resizePhotoToWebp(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 320;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const side = Math.min(img.width, img.height);
+                    const sx = (img.width - side) / 2;
+                    const sy = (img.height - side) / 2;
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                    let out = canvas.toDataURL('image/webp', 0.8);
+                    if (!out.startsWith('data:image/webp')) {
+                        out = canvas.toDataURL('image/jpeg', 0.8);
+                    }
+                    resolve(out);
+                };
+                img.onerror = reject;
+                img.src = reader.result;
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function openContribModal(mode, targetId) {
+        const modal = document.getElementById('contrib-modal');
+        const p = byId.get(targetId);
+        if (!modal || !p) return;
+
+        const form = document.getElementById('contrib-form');
+        const statusEl = document.getElementById('contrib-status');
+        const previewEl = document.getElementById('contrib-photo-preview');
+        form.reset();
+        pendingPhotoDataUrl = '';
+        statusEl.classList.add('hide');
+        statusEl.className = 'contrib-status hide';
+        previewEl.innerHTML = '<i class="fas fa-user" aria-hidden="true"></i>';
+
+        document.getElementById('contrib-mode').value = mode;
+        document.getElementById('contrib-target-id').value = String(targetId);
+
+        if (mode === 'add_child') {
+            document.getElementById('contrib-title').textContent = 'Add a Descendant';
+            document.getElementById('contrib-context').textContent = `Adding a child under ${p.name} — reviewed by Kanhar before appearing on the live tree.`;
+        } else {
+            document.getElementById('contrib-title').textContent = `Suggest Edit for ${p.name}`;
+            document.getElementById('contrib-context').textContent = 'Add a photo, LinkedIn profile, dates, or location — reviewed before publishing.';
+            document.getElementById('contrib-name').value = p.name === '(Unnamed)' ? '' : p.name;
+            document.getElementById('contrib-born').value = p.born || '';
+            document.getElementById('contrib-died').value = p.died || '';
+            document.getElementById('contrib-ref').value = p.ref || '';
+            document.getElementById('contrib-profile').value = p.profileUrl || '';
+            if (p.photo) {
+                previewEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="">`;
+            }
+        }
+
+        modal.classList.remove('hide');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('contrib-name').focus();
+    }
+
+    function closeContribModal() {
+        const modal = document.getElementById('contrib-modal');
+        if (!modal) return;
+        modal.classList.add('hide');
+        document.body.style.overflow = '';
+    }
+
+    function setupContribModal() {
+        const modal = document.getElementById('contrib-modal');
+        const form = document.getElementById('contrib-form');
+        const photoInput = document.getElementById('contrib-photo');
+        const previewEl = document.getElementById('contrib-photo-preview');
+        const statusEl = document.getElementById('contrib-status');
+        const submitBtn = document.getElementById('contrib-submit-btn');
+        if (!modal || !form) return;
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-contrib]');
+            if (trigger) {
+                openContribModal(trigger.dataset.openContrib, Number(trigger.dataset.targetId));
+                return;
+            }
+            if (e.target.closest('[data-close-contrib]')) {
+                closeContribModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hide')) {
+                closeContribModal();
+            }
+        });
+
+        photoInput.addEventListener('change', async () => {
+            const file = photoInput.files && photoInput.files[0];
+            if (!file) {
+                pendingPhotoDataUrl = '';
+                previewEl.innerHTML = '<i class="fas fa-user" aria-hidden="true"></i>';
+                return;
+            }
+            try {
+                pendingPhotoDataUrl = await resizePhotoToWebp(file);
+                previewEl.innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Preview">`;
+            } catch {
+                pendingPhotoDataUrl = '';
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            statusEl.className = 'contrib-status hide';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            const fields = {
+                mode: { stringValue: document.getElementById('contrib-mode').value },
+                targetId: { integerValue: String(document.getElementById('contrib-target-id').value) },
+                name: { stringValue: document.getElementById('contrib-name').value.trim() },
+                born: { stringValue: document.getElementById('contrib-born').value.trim() },
+                died: { stringValue: document.getElementById('contrib-died').value.trim() },
+                ref: { stringValue: document.getElementById('contrib-ref').value.trim() },
+                profileUrl: { stringValue: document.getElementById('contrib-profile').value.trim() },
+                submittedBy: { stringValue: document.getElementById('contrib-by').value.trim() },
+                contact: { stringValue: document.getElementById('contrib-contact').value.trim() },
+                status: { stringValue: 'pending' },
+                createdAt: { stringValue: new Date().toISOString() }
+            };
+            if (pendingPhotoDataUrl) {
+                fields.photoDataUrl = { stringValue: pendingPhotoDataUrl };
+            }
+
+            try {
+                const res = await fetch(FIRESTORE_QUEUE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fields })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                statusEl.textContent = 'Thank you! Your submission has been queued for review and will appear on the tree once approved.';
+                statusEl.className = 'contrib-status is-success';
+                form.reset();
+                pendingPhotoDataUrl = '';
+                previewEl.innerHTML = '<i class="fas fa-user" aria-hidden="true"></i>';
+            } catch {
+                statusEl.textContent = 'Could not submit right now. Please check your connection and try again.';
+                statusEl.className = 'contrib-status is-error';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit for Review';
+            }
+        });
+    }
+
     async function init() {
         setupTabs();
         setupPanoramaViewer();
+        setupContribModal();
 
         const res = await fetch('data/ancestry.json');
         const data = await res.json();

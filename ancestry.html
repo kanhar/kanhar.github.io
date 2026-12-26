@@ -15,10 +15,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Serif&family=Patua+One&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" integrity="sha512-xh6O/CkQoPOWDdYTDqeRdPCVd1SpvCA9XXcUnZS2FmJNp1coAFzvtCN9BmamE+4aHK8yyUHUSCcJHgXloTyT2A==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/site.js" defer></script>
-    <script src="js/gallery.js" defer></script>
-    <script src="js/ancestry.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=4">
+    <script src="js/site.js?v=4" defer></script>
+    <script src="js/gallery.js?v=4" defer></script>
+    <script src="js/ancestry.js?v=4" defer></script>
 </head>
 <body>
     <button type="button" id="nav-btn" aria-label="Toggle navigation menu">
@@ -130,7 +130,7 @@
                 <div class="timeline-eras" id="timeline-eras"></div>
             </section>
 
-            <!-- Tab 3: Original Manuscript Scroll -->
+            <!-- Tab 4: Original Manuscript Scroll -->
             <section id="tab-scrolls" class="ancestry-panel hide">
                 <div class="panorama-box">
                     <div class="panorama-toolbar">
@@ -172,5 +172,88 @@
             </section>
         </div>
     </main>
+
+    <!-- Family Contribution Modal (Moderated Submission Queue) -->
+    <div id="contrib-modal" class="contrib-modal hide" role="dialog" aria-modal="true" aria-labelledby="contrib-title">
+        <div class="contrib-backdrop" data-close-contrib></div>
+        <div class="contrib-dialog">
+            <div class="contrib-head">
+                <div>
+                    <h2 id="contrib-title">Add Descendant</h2>
+                    <p id="contrib-context" class="contrib-context"></p>
+                </div>
+                <button type="button" class="contrib-close" data-close-contrib aria-label="Close form">&times;</button>
+            </div>
+
+            <form id="contrib-form" class="contrib-form">
+                <input type="hidden" id="contrib-mode" value="add_child">
+                <input type="hidden" id="contrib-target-id" value="">
+
+                <div class="contrib-row">
+                    <label for="contrib-name">Full Name <span class="req">*</span></label>
+                    <input type="text" id="contrib-name" required minlength="2" maxlength="120" placeholder="e.g., Priya Munshi">
+                </div>
+
+                <div class="contrib-grid-2">
+                    <div class="contrib-row">
+                        <label for="contrib-born">Birth Year</label>
+                        <input type="text" id="contrib-born" maxlength="12" placeholder="e.g., 1992">
+                    </div>
+                    <div class="contrib-row">
+                        <label for="contrib-died">Death Year (if applicable)</label>
+                        <input type="text" id="contrib-died" maxlength="12" placeholder="Leave blank if living">
+                    </div>
+                </div>
+
+                <div class="contrib-row">
+                    <label for="contrib-ref">Location or Short Note</label>
+                    <input type="text" id="contrib-ref" maxlength="140" placeholder="e.g., Seattle, WA">
+                </div>
+
+                <div class="contrib-row">
+                    <label for="contrib-profile">LinkedIn or Profile URL</label>
+                    <input type="url" id="contrib-profile" maxlength="250" placeholder="https://www.linkedin.com/in/...">
+                </div>
+
+                <div class="contrib-row">
+                    <label for="contrib-photo">Photo (optional, auto-resized)</label>
+                    <div class="contrib-photo-wrap">
+                        <div class="contrib-photo-preview" id="contrib-photo-preview">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        </div>
+                        <div class="contrib-photo-controls">
+                            <input type="file" id="contrib-photo" accept="image/*">
+                            <small>Cropped &amp; compressed in-browser before sending for review.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="contrib-divider">
+
+                <div class="contrib-grid-2">
+                    <div class="contrib-row">
+                        <label for="contrib-by">Your Name <span class="req">*</span></label>
+                        <input type="text" id="contrib-by" required minlength="2" maxlength="100" placeholder="Who is submitting this?">
+                    </div>
+                    <div class="contrib-row">
+                        <label for="contrib-contact">Your Email or Phone</label>
+                        <input type="text" id="contrib-contact" maxlength="120" placeholder="In case Kanhar has a question">
+                    </div>
+                </div>
+
+                <label class="contrib-consent">
+                    <input type="checkbox" id="contrib-consent" required>
+                    <span>I confirm it is okay to display this information on the Munshi Family tree after review.</span>
+                </label>
+
+                <div id="contrib-status" class="contrib-status hide"></div>
+
+                <div class="contrib-actions">
+                    <button type="button" class="pano-btn" data-close-contrib>Cancel</button>
+                    <button type="submit" class="contrib-submit-btn" id="contrib-submit-btn">Submit for Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
