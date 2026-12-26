@@ -227,7 +227,8 @@
                 }
 
                 let idx = 0;
-                for (const [groupName, meta] of groups.entries()) {
+                const sortedGroups = Array.from(groups.entries()).sort((a, b) => b[1].count - a[1].count);
+                for (const [groupName, meta] of sortedGroups) {
                     const loading = idx < 8 ? 'eager' : 'lazy';
                     const href = buildUrl(page, { levelA: groupName });
                     const badge = meta.count > 1 ? `<small class="card-count">${meta.count}</small>` : '';
@@ -255,6 +256,7 @@
                 }
 
                 cardsHtml = filtered
+                    .sort((a, b) => b[1].Images.length - a[1].Images.length)
                     .map(([name, item], idx) => {
                         const loading = idx < 8 ? 'eager' : 'lazy';
                         const href = buildUrl(page, { levelA, levelB: name });
@@ -449,7 +451,8 @@
 
                 const grid = document.createElement('div');
                 grid.className = 'card-grid';
-                grid.innerHTML = groups
+                grid.innerHTML = [...groups]
+                    .sort((a, b) => (b.count || 0) - (a.count || 0))
                     .map((g, idx) => {
                         const loading = idx < 8 ? 'eager' : 'lazy';
                         const href = g.href ? g.href : buildUrl(page, { levelA: g.country });
