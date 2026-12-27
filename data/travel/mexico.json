@@ -15,7 +15,10 @@
       "media/201911/70955127_648000912400855_7481916254336755763_n_17934558352325680.webp",
       "media/CarolynEnrichments/Mexico_Cozumel/image001.webp",
       "media/CarolynEnrichments/Mexico_Cozumel/image002.webp",
-      "media/CarolynEnrichments/Mexico_Cozumel/image003.webp"
+      "media/CarolynEnrichments/Mexico_Cozumel/image003.webp",
+      "media/KanharEnrichments/Mexico_Cozumel/image001.webp",
+      "media/KanharEnrichments/Mexico_Cozumel/video001.webm",
+      "media/KanharEnrichments/Mexico_Cozumel/image002.webp"
     ]
   },
   "Vallodolid, Mexico": {
@@ -31,7 +34,10 @@
       "media/201911/75472278_499059170687434_2681567055449564934_n_17842857049822280.webp",
       "media/201911/72195391_2381949758802371_3409890469269337181_n_18029578522242532.webp",
       "media/201911/75272133_2573016489445197_7183868303069792622_n_18083817040140038.webp",
-      "media/201911/72923824_429991997916106_8012798557448602491_n_18113698036030026.webp"
+      "media/201911/72923824_429991997916106_8012798557448602491_n_18113698036030026.webp",
+      "media/KanharEnrichments/Mexico_Valladolid/image001.webp",
+      "media/KanharEnrichments/Mexico_Valladolid/image002.webp",
+      "media/KanharEnrichments/Mexico_Valladolid/image003.webp"
     ]
   },
   "Merida, Mexico": {
@@ -66,7 +72,10 @@
       "media/201911/73372170_150858496226345_1231374410882010020_n_18082002712083869.webp",
       "media/201911/74332611_150390242913917_1715920137602605975_n_17889262132439100.webp",
       "media/CarolynEnrichments/Mexico_Merida/image001.webp",
-      "media/CarolynEnrichments/Mexico_Merida/image002.webp"
+      "media/CarolynEnrichments/Mexico_Merida/image002.webp",
+      "media/KanharEnrichments/Mexico_Merida/image001.webp",
+      "media/KanharEnrichments/Mexico_Merida/image002.webp",
+      "media/KanharEnrichments/Mexico_Merida/image003.webp"
     ]
   },
   "Oaxaca, Mexico": {
@@ -92,7 +101,10 @@
       "media/CarolynEnrichments/Mexico_Oaxaca/image001.webp",
       "media/CarolynEnrichments/Mexico_Oaxaca/image002.webp",
       "media/CarolynEnrichments/Mexico_Oaxaca/image003.webp",
-      "media/CarolynEnrichments/Mexico_Oaxaca/image004.webp"
+      "media/CarolynEnrichments/Mexico_Oaxaca/image004.webp",
+      "media/KanharEnrichments/Mexico_Oaxaca/image001.webp",
+      "media/KanharEnrichments/Mexico_Oaxaca/image002.webp",
+      "media/KanharEnrichments/Mexico_Oaxaca/image003.webp"
     ]
   },
   "Mexico City, Mexico": {
@@ -130,7 +142,10 @@
       "media/201911/73497443_1186746208175678_5255142039443071065_n_18037084942218324.webp",
       "media/CarolynEnrichments/Mexico_Mexico_City/image001.webp",
       "media/CarolynEnrichments/Mexico_Mexico_City/image002.webp",
-      "media/CarolynEnrichments/Mexico_Mexico_City/image003.webp"
+      "media/CarolynEnrichments/Mexico_Mexico_City/image003.webp",
+      "media/KanharEnrichments/Mexico_Mexico_City/image001.webp",
+      "media/KanharEnrichments/Mexico_Mexico_City/video001.webm",
+      "media/KanharEnrichments/Mexico_Mexico_City/image002.webp"
     ]
   },
   "Chichen Itza, Mexico": {
@@ -139,7 +154,8 @@
     "Images": [
       "media/CarolynEnrichments/Mexico_Chichen_Itza/image001.webp",
       "media/CarolynEnrichments/Mexico_Chichen_Itza/image002.webp",
-      "media/CarolynEnrichments/Mexico_Chichen_Itza/image003.webp"
+      "media/CarolynEnrichments/Mexico_Chichen_Itza/image003.webp",
+      "media/KanharEnrichments/Mexico_Chichen_Itza/image001.webp"
     ]
   }
 }

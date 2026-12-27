@@ -85,7 +85,9 @@
       "media/US/YellowstoneMontana/image024.webp",
       "media/CarolynEnrichments/US_Yellowstone/video001.webm",
       "media/CarolynEnrichments/US_Yellowstone/image001.webp",
-      "media/CarolynEnrichments/US_Yellowstone/image002.webp"
+      "media/CarolynEnrichments/US_Yellowstone/image002.webp",
+      "media/KanharEnrichments/US_Yellowstone/video001.webm",
+      "media/KanharEnrichments/US_Yellowstone/video002.webm"
     ]
   },
   "Big Sur, CA": {
@@ -167,7 +169,8 @@
       "media/US/Savannah/image011.webp",
       "media/CarolynEnrichments/US_Savannah/image001.webp",
       "media/CarolynEnrichments/US_Savannah/image002.webp",
-      "media/CarolynEnrichments/US_Savannah/image003.webp"
+      "media/CarolynEnrichments/US_Savannah/image003.webp",
+      "media/KanharEnrichments/US_Savannah/video001.webm"
     ]
   },
   "Hood River & Columbia River Gorge, OR": {
@@ -184,7 +187,8 @@
       "media/US/HoodRiver/image008.webp",
       "media/CarolynEnrichments/US_Hood_River/image001.webp",
       "media/CarolynEnrichments/US_Hood_River/image002.webp",
-      "media/CarolynEnrichments/US_Hood_River/image003.webp"
+      "media/CarolynEnrichments/US_Hood_River/image003.webp",
+      "media/KanharEnrichments/US_Hood_River/video001.webm"
     ]
   },
   "San Francisco, CA": {
@@ -337,7 +341,9 @@
       "media/US/CannonBeach/image021.webp",
       "media/CarolynEnrichments/US_Cannon_Beach/image001.webp",
       "media/CarolynEnrichments/US_Cannon_Beach/image002.webp",
-      "media/CarolynEnrichments/US_Cannon_Beach/image003.webp"
+      "media/CarolynEnrichments/US_Cannon_Beach/image003.webp",
+      "media/KanharEnrichments/US_Cannon_Beach/video001.webm",
+      "media/KanharEnrichments/US_Cannon_Beach/video002.webm"
     ]
   },
   "Pagosa Springs, Colorado": {
@@ -353,7 +359,9 @@
       "media/202006/103727465_265028601399765_261472428109840270_n_17887572931582164.webp",
       "media/202006/103742037_277086230018169_4360900500208756887_n_17868573094817131.webp",
       "media/CarolynEnrichments/US_Pagosa_Springs/image001.webp",
-      "media/CarolynEnrichments/US_Pagosa_Springs/image002.webp"
+      "media/CarolynEnrichments/US_Pagosa_Springs/image002.webp",
+      "media/KanharEnrichments/US_Pagosa_Springs/image001.webp",
+      "media/KanharEnrichments/US_Pagosa_Springs/image002.webp"
     ]
   },
   "Twin Falls, Idaho": {
@@ -372,7 +380,8 @@
       "media/202006/104409328_149575386647070_3775066328605472271_n_17865902761883214.webp",
       "media/CarolynEnrichments/US_Twin_Falls/image001.webp",
       "media/CarolynEnrichments/US_Twin_Falls/image002.webp",
-      "media/CarolynEnrichments/US_Twin_Falls/video001.webm"
+      "media/CarolynEnrichments/US_Twin_Falls/video001.webm",
+      "media/KanharEnrichments/US_Twin_Falls/video001.webm"
     ]
   },
   "Moab, Utah": {
@@ -392,7 +401,10 @@
       "media/202006/83434095_115340726671533_6357745017620218384_n_17967416566312892.webp",
       "media/CarolynEnrichments/US_Moab/image001.webp",
       "media/CarolynEnrichments/US_Moab/image002.webp",
-      "media/CarolynEnrichments/US_Moab/image003.webp"
+      "media/CarolynEnrichments/US_Moab/image003.webp",
+      "media/KanharEnrichments/US_Moab/image001.webp",
+      "media/KanharEnrichments/US_Moab/image002.webp",
+      "media/KanharEnrichments/US_Moab/image003.webp"
     ]
   },
   "Truth or Consequences, New Mexico": {
@@ -405,7 +417,10 @@
       "media/202006/103478666_2636760593260926_7113448627090549025_n_18024054451274299.webp",
       "media/202006/103539759_940312736431236_2225974767703446193_n_18053195662245964.webp",
       "media/202006/103656311_585074409099282_5070596972319268568_n_18032585482267105.webp",
-      "media/CarolynEnrichments/US_Truth_or_Consequences/image001.webp"
+      "media/CarolynEnrichments/US_Truth_or_Consequences/image001.webp",
+      "media/KanharEnrichments/US_Truth_or_Consequences/image001.webp",
+      "media/KanharEnrichments/US_Truth_or_Consequences/image002.webp",
+      "media/KanharEnrichments/US_Truth_or_Consequences/image003.webp"
     ]
   },
   "Portland, Maine": {
@@ -423,7 +438,10 @@
       "media/202006/103373121_571268346907484_4736494685595497831_n_17855576537045511.webp",
       "media/CarolynEnrichments/US_Portland_ME/image001.webp",
       "media/CarolynEnrichments/US_Portland_ME/image002.webp",
-      "media/CarolynEnrichments/US_Portland_ME/image003.webp"
+      "media/CarolynEnrichments/US_Portland_ME/image003.webp",
+      "media/KanharEnrichments/US_Portland_ME/image001.webp",
+      "media/KanharEnrichments/US_Portland_ME/image002.webp",
+      "media/KanharEnrichments/US_Portland_ME/video001.webm"
     ]
   },
   "Marfa, Texas": {
@@ -442,7 +460,10 @@
       "media/202006/103838854_567161550650105_6023169712846235868_n_18109983244191301.webp",
       "media/CarolynEnrichments/US_Marfa/image001.webp",
       "media/CarolynEnrichments/US_Marfa/image002.webp",
-      "media/CarolynEnrichments/US_Marfa/image003.webp"
+      "media/CarolynEnrichments/US_Marfa/image003.webp",
+      "media/KanharEnrichments/US_Marfa/image001.webp",
+      "media/KanharEnrichments/US_Marfa/image002.webp",
+      "media/KanharEnrichments/US_Marfa/image003.webp"
     ]
   },
   "New Orleans, Louisiana": {
@@ -461,7 +482,10 @@
       "media/201911/75328495_548831729244853_2635986076244309674_n_17842617193833091.webp",
       "media/CarolynEnrichments/US_New_Orleans/video001.webm",
       "media/CarolynEnrichments/US_New_Orleans/image001.webp",
-      "media/CarolynEnrichments/US_New_Orleans/image002.webp"
+      "media/CarolynEnrichments/US_New_Orleans/image002.webp",
+      "media/KanharEnrichments/US_New_Orleans/image001.webp",
+      "media/KanharEnrichments/US_New_Orleans/image002.webp",
+      "media/KanharEnrichments/US_New_Orleans/image003.webp"
     ]
   },
   "Austin, Texas": {
@@ -473,7 +497,10 @@
       "media/201906/60728471_300046874279518_5698990775273882269_n_17862604366407022.webp",
       "media/201906/62114296_144625373349530_2081117008037386838_n_18057337699104111.webp",
       "media/201906/61572463_2380714345319276_5429054088765132423_n_17853711430450473.webp",
-      "media/201906/62038321_153208805733326_1236195298082052565_n_17917348951306894.webp"
+      "media/201906/62038321_153208805733326_1236195298082052565_n_17917348951306894.webp",
+      "media/KanharEnrichments/US_Austin/image001.webp",
+      "media/KanharEnrichments/US_Austin/image002.webp",
+      "media/KanharEnrichments/US_Austin/image003.webp"
     ]
   },
   "Hot Springs, Arkansas": {
@@ -490,7 +517,10 @@
       "media/201905/61772035_143025993440043_8569554688320536329_n_18072437665046836.webp",
       "media/201905/60467224_141754286903280_5187401411587066805_n_18044483509080956.webp",
       "media/201905/60759256_2210950085902239_7360395291344097302_n_18070766188050027.webp",
-      "media/201905/60085173_174071290265603_2571167893159558071_n_18071726506005401.webp"
+      "media/201905/60085173_174071290265603_2571167893159558071_n_18071726506005401.webp",
+      "media/KanharEnrichments/US_Hot_Springs/image001.webp",
+      "media/KanharEnrichments/US_Hot_Springs/image002.webp",
+      "media/KanharEnrichments/US_Hot_Springs/image003.webp"
     ]
   },
   "Memphis, Tennessee": {
@@ -511,7 +541,9 @@
       "media/201905/61935246_865532410472871_7293109024876614430_n_17883947413358127.webp",
       "media/201905/60606690_2407741096179324_112180299938844036_n_17949973093304715.webp",
       "media/CarolynEnrichments/US_Memphis/video001.webm",
-      "media/CarolynEnrichments/US_Memphis/image001.webp"
+      "media/CarolynEnrichments/US_Memphis/image001.webp",
+      "media/KanharEnrichments/US_Memphis/video001.webm",
+      "media/KanharEnrichments/US_Memphis/video002.webm"
     ]
   },
   "Blue Ridge parkway, Asheville, North Carolina": {
@@ -530,7 +562,9 @@
       "media/201905/62008862_844391515941825_1111196385495674338_n_18051779182116045.webp",
       "media/201905/60142574_160949841614550_2585813430577080227_n_17847176809454409.webp",
       "media/CarolynEnrichments/US_Asheville/image001.webp",
-      "media/CarolynEnrichments/US_Asheville/image002.webp"
+      "media/CarolynEnrichments/US_Asheville/image002.webp",
+      "media/KanharEnrichments/US_Asheville/image001.webp",
+      "media/KanharEnrichments/US_Asheville/image002.webp"
     ]
   },
   "Shenandoah National Park, Virginia": {
@@ -538,7 +572,8 @@
     "Country": "US",
     "Images": [
       "media/201905/60185029_110930626670097_8182832472010249857_n_18036266170148021.webp",
-      "media/201905/60476857_571089733418340_2145817730316714756_n_18070700179055811.webp"
+      "media/201905/60476857_571089733418340_2145817730316714756_n_18070700179055811.webp",
+      "media/KanharEnrichments/US_Shenandoah/image001.webp"
     ]
   },
   "Annapolis, MD": {
@@ -559,7 +594,8 @@
       "media/201905/60044939_889029368113115_1950928286858448855_n_17843861164465784.webp",
       "media/201905/61022080_354798855172943_2137776875514491573_n_18052846546128934.webp",
       "media/201905/60767227_2352116968376457_5201546399009311820_n_17846033503459755.webp",
-      "media/201905/60966256_2045612109066615_161108890618065942_n_18069110128022892.webp"
+      "media/201905/60966256_2045612109066615_161108890618065942_n_18069110128022892.webp",
+      "media/KanharEnrichments/US_Adirondacks/image001.webp"
     ]
   },
   "Berkshires, MA": {
@@ -571,7 +607,8 @@
       "media/201905/61494184_206603836968841_6575240316129154726_n_17867775622376846.webp",
       "media/201905/60698115_167912760880497_1636611002820731991_n_17877179572369129.webp",
       "media/201905/59758506_614322995711125_2915393556565365217_n_18064060639070524.webp",
-      "media/CarolynEnrichments/US_Berkshires/image001.webp"
+      "media/CarolynEnrichments/US_Berkshires/image001.webp",
+      "media/KanharEnrichments/US_Berkshires/image001.webp"
     ]
   },
   "Jamestown, Rhode Island": {
@@ -600,7 +637,9 @@
       "media/201905/60603544_1122072414639873_1594882284001809520_n_18051730003110700.webp",
       "media/201905/59343122_138514327213843_1970109406374664772_n_17987384896243612.webp",
       "media/201905/60322024_1320738408077662_4017489380272570392_n_18023099233194881.webp",
-      "media/201905/59773314_830820947283443_3058598105451249932_n_18059676811074333.webp"
+      "media/201905/59773314_830820947283443_3058598105451249932_n_18059676811074333.webp",
+      "media/KanharEnrichments/US_Jamestown/image001.webp",
+      "media/KanharEnrichments/US_Jamestown/image002.webp"
     ]
   },
   "New York Area": {
@@ -624,7 +663,17 @@
       "media/201909/69152909_2445847242326688_2830352758830903702_n_17882449525418288.webp",
       "media/201905/60730280_2408950486026413_4653778961369757244_n_18067878583057336.webp",
       "media/201905/60501552_682653762185701_6612114437086179699_n_17872271263374325.webp",
-      "media/201905/59571883_163403708024476_2391468042091801460_n_17845972564448636.webp"
+      "media/201905/59571883_163403708024476_2391468042091801460_n_17845972564448636.webp",
+      "media/KanharEnrichments/US_New_York_Area/image001.webp",
+      "media/KanharEnrichments/US_New_York_Area/image002.webp",
+      "media/KanharEnrichments/US_New_York_Area/image003.webp"
+    ]
+  },
+  "Nashville, Tennessee": {
+    "Desc": "Nashville, Tennessee - Live music spilling out of practically every doorway on Broadway, neon signs humming at dusk, and a city that treats songwriting like a competitive sport. Loud, warm, and unapologetically fun.",
+    "Country": "US",
+    "Images": [
+      "media/KanharEnrichments/US_Nashville/image001.webp"
     ]
   }
 }

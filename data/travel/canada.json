@@ -62,7 +62,10 @@
       "media/Canada/PEI/image009.webp",
       "media/CarolynEnrichments/Canada_PEI/image001.webp",
       "media/CarolynEnrichments/Canada_PEI/image002.webp",
-      "media/CarolynEnrichments/Canada_PEI/image003.webp"
+      "media/CarolynEnrichments/Canada_PEI/image003.webp",
+      "media/KanharEnrichments/Canada_PEI/image001.webp",
+      "media/KanharEnrichments/Canada_PEI/image002.webp",
+      "media/KanharEnrichments/Canada_PEI/image003.webp"
     ]
   },
   "NovaScotia, Canada": {
@@ -104,7 +107,10 @@
       "media/Canada/NovaScotia/image033.webp",
       "media/CarolynEnrichments/Canada_Nova_Scotia/image001.webp",
       "media/CarolynEnrichments/Canada_Nova_Scotia/image002.webp",
-      "media/CarolynEnrichments/Canada_Nova_Scotia/image003.webp"
+      "media/CarolynEnrichments/Canada_Nova_Scotia/image003.webp",
+      "media/KanharEnrichments/Canada_Nova_Scotia/image001.webp",
+      "media/KanharEnrichments/Canada_Nova_Scotia/image002.webp",
+      "media/KanharEnrichments/Canada_Nova_Scotia/image003.webp"
     ]
   },
   "Montreal, Canada": {
@@ -149,7 +155,10 @@
       "media/Canada/Montreal/image036.webp",
       "media/Canada/Montreal/image037.webp",
       "media/Canada/Montreal/image038.webp",
-      "media/Canada/Montreal/image039.webp"
+      "media/Canada/Montreal/image039.webp",
+      "media/KanharEnrichments/Canada_Montreal/image001.webp",
+      "media/KanharEnrichments/Canada_Montreal/image002.webp",
+      "media/KanharEnrichments/Canada_Montreal/image003.webp"
     ]
   }
 }

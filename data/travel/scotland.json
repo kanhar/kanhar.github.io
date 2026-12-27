@@ -1,15 +1,8 @@
 {
-  "Loch Lomond, Stirling & Portencross": {
-    "Desc": "Scotland - Loch Lomond, Stirling, and Portencross pack an absurd amount of drama into a relatively compact stretch of countryside. Misty lochs, medieval castle walls perched on volcanic rock, and windswept coastal ruins where the weather politely cycles through all four seasons before lunch.",
+  "Loch Lomond, Scotland": {
+    "Desc": "Loch Lomond, Scotland - Misty water, steep green hills, and the gateway to the Scottish Highlands where the weather politely cycles through all four seasons before lunch. Quiet shorelines and dramatic views that make slowing down effortless.",
     "Country": "Scotland",
     "Images": [
-      "media/Scotland/LochLomondStirlingPortencross/image001.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image002.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image003.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image004.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image005.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image006.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image007.webp",
       "media/Scotland/LochLomondStirlingPortencross/image008.webp",
       "media/Scotland/LochLomondStirlingPortencross/image009.webp",
       "media/Scotland/LochLomondStirlingPortencross/image010.webp",
@@ -27,10 +20,43 @@
       "media/Scotland/LochLomondStirlingPortencross/image022.webp",
       "media/Scotland/LochLomondStirlingPortencross/image023.webp",
       "media/Scotland/LochLomondStirlingPortencross/image024.webp",
-      "media/Scotland/LochLomondStirlingPortencross/image025.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image025.webp"
+    ]
+  },
+  "Stirling, Scotland": {
+    "Desc": "Stirling, Scotland - Medieval castle walls perched straight atop volcanic rock, commanding views across the valley where centuries of Scottish history played out. Compact, atmospheric, and impossibly photogenic.",
+    "Country": "Scotland",
+    "Images": [
+      "media/Scotland/LochLomondStirlingPortencross/image001.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image002.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image003.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image004.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image005.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image006.webp",
+      "media/Scotland/LochLomondStirlingPortencross/image007.webp"
+    ]
+  },
+  "Largs & Portencross, Scotland": {
+    "Desc": "Largs & Portencross, Scotland - Windswept Ayrshire coast looking out across the Firth of Clyde, complete with a rugged seaside castle ruin at Portencross and crisp sea air that wakes you right up.",
+    "Country": "Scotland",
+    "Images": [
       "media/Scotland/LochLomondStirlingPortencross/image026.webp",
       "media/Scotland/LochLomondStirlingPortencross/image027.webp",
       "media/Scotland/LochLomondStirlingPortencross/image028.webp"
+    ]
+  },
+  "Edinburgh, Scotland": {
+    "Desc": "Edinburgh, Scotland - Cobblestone closes, Gothic spires, and dramatic volcanic crags rising right out of the middle of the city. Few capitals pack this much character, history, and pub warmth into such a walkable stretch.",
+    "Country": "Scotland",
+    "Images": [
+      "media/KanharEnrichments/Scotland_Edinburgh/image001.webp"
+    ]
+  },
+  "Falkirk, Scotland": {
+    "Desc": "Falkirk, Scotland - Home to towering steel Kelpies and clever Scottish canal engineering, proving that Scotland's flair for drama is not limited to medieval castles.",
+    "Country": "Scotland",
+    "Images": [
+      "media/KanharEnrichments/Scotland_Falkirk/image001.webp"
     ]
   }
 }

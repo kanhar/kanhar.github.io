@@ -22,7 +22,10 @@
       "media/202001/80854128_1057373241277053_4168021347063674536_n_17898613633427688.webp",
       "media/CarolynEnrichments/Chile_Punta_Arenas/image001.webp",
       "media/CarolynEnrichments/Chile_Punta_Arenas/video001.webm",
-      "media/CarolynEnrichments/Chile_Punta_Arenas/image002.webp"
+      "media/CarolynEnrichments/Chile_Punta_Arenas/image002.webp",
+      "media/KanharEnrichments/Chile_Punta_Arenas/image001.webp",
+      "media/KanharEnrichments/Chile_Punta_Arenas/video001.webm",
+      "media/KanharEnrichments/Chile_Punta_Arenas/image002.webp"
     ]
   },
   "Puerto Natales, Chile": {
@@ -61,7 +64,11 @@
       "media/CarolynEnrichments/Chile_Puerto_Natales/image001.webp",
       "media/CarolynEnrichments/Chile_Puerto_Natales/image002.webp",
       "media/CarolynEnrichments/Chile_Puerto_Natales/image003.webp",
-      "media/CarolynEnrichments/Chile_Puerto_Natales/image004.webp"
+      "media/CarolynEnrichments/Chile_Puerto_Natales/image004.webp",
+      "media/KanharEnrichments/Chile_Puerto_Natales/image001.webp",
+      "media/KanharEnrichments/Chile_Puerto_Natales/image002.webp",
+      "media/KanharEnrichments/Chile_Puerto_Natales/video001.webm",
+      "media/KanharEnrichments/Chile_Puerto_Natales/image003.webp"
     ]
   },
   "Colchagua, Chile": {
@@ -86,7 +93,9 @@
       "media/202001/81434320_186505882470396_9092001364483749301_n_17923396693362430.webp",
       "media/202001/80385573_2780953098593930_7632410573456716730_n_17849671975814384.webp",
       "media/CarolynEnrichments/Chile_Colchagua/image001.webp",
-      "media/CarolynEnrichments/Chile_Colchagua/image002.webp"
+      "media/CarolynEnrichments/Chile_Colchagua/image002.webp",
+      "media/KanharEnrichments/Chile_Colchagua/image001.webp",
+      "media/KanharEnrichments/Chile_Colchagua/image002.webp"
     ]
   },
   "Valparaiso, Chile": {
@@ -106,7 +115,10 @@
       "media/202001/81191736_808430826289972_5156409548739952291_n_17901895510410801.webp",
       "media/CarolynEnrichments/Chile_Valparaiso/image001.webp",
       "media/CarolynEnrichments/Chile_Valparaiso/image002.webp",
-      "media/CarolynEnrichments/Chile_Valparaiso/image003.webp"
+      "media/CarolynEnrichments/Chile_Valparaiso/image003.webp",
+      "media/KanharEnrichments/Chile_Valparaiso/image001.webp",
+      "media/KanharEnrichments/Chile_Valparaiso/image002.webp",
+      "media/KanharEnrichments/Chile_Valparaiso/image003.webp"
     ]
   },
   "San Pedro De Atacama, Chile": {
@@ -134,7 +146,10 @@
       "media/202001/79461653_192202151905762_441705608400376143_n_18110527792075887.webp",
       "media/CarolynEnrichments/Chile_San_Pedro_De_Atacama/image001.webp",
       "media/CarolynEnrichments/Chile_San_Pedro_De_Atacama/image002.webp",
-      "media/CarolynEnrichments/Chile_San_Pedro_De_Atacama/image003.webp"
+      "media/CarolynEnrichments/Chile_San_Pedro_De_Atacama/image003.webp",
+      "media/KanharEnrichments/Chile_San_Pedro_De_Atacama/image001.webp",
+      "media/KanharEnrichments/Chile_San_Pedro_De_Atacama/image002.webp",
+      "media/KanharEnrichments/Chile_San_Pedro_De_Atacama/image003.webp"
     ]
   },
   "Arica, Chile": {
@@ -161,7 +176,8 @@
       "media/202001/82514630_1350122211857771_2045067163384795993_n_17848977253834319.webp",
       "media/201912/79374456_762681020875430_4310506909672453528_n_18080367370154350.webp",
       "media/CarolynEnrichments/Chile_Arica/image001.webp",
-      "media/CarolynEnrichments/Chile_Arica/image002.webp"
+      "media/CarolynEnrichments/Chile_Arica/image002.webp",
+      "media/KanharEnrichments/Chile_Arica/image001.webp"
     ]
   }
 }

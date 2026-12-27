@@ -20,7 +20,25 @@
       "media/CarolynEnrichments/Italy_Venice/image001.webp",
       "media/CarolynEnrichments/Italy_Venice/image002.webp",
       "media/CarolynEnrichments/Italy_Venice/video001.webm",
-      "media/CarolynEnrichments/Italy_Venice/image003.webp"
+      "media/CarolynEnrichments/Italy_Venice/image003.webp",
+      "media/KanharEnrichments/Italy_Venice/image001.webp",
+      "media/KanharEnrichments/Italy_Venice/video001.webm",
+      "media/KanharEnrichments/Italy_Venice/image002.webp",
+      "media/KanharEnrichments/Italy_Venice/image003.webp"
+    ]
+  },
+  "Tuscany, Italy": {
+    "Desc": "Tuscany, Italy - Rolling hills lined with cypress trees, stone farmhouses perched on every ridge, and the kind of golden-hour light that makes you understand why Renaissance painters barely bothered painting anywhere else. Good wine, unhurried meals, and winding country roads that make getting slightly lost the best part of the itinerary.",
+    "Country": "Italy",
+    "Images": [
+      "media/KanharEnrichments/Italy_Tuscany/image001.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image002.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image003.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image004.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image005.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image006.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image007.webp",
+      "media/KanharEnrichments/Italy_Tuscany/image008.webp"
     ]
   }
 }
