@@ -5,6 +5,10 @@
     const INDEX_URL = 'data/family-videos/index.json';
     const GROUP_PREFIX = 'data/family-videos/';
 
+    const GOOGLE_CLIENT_ID = '448945402803-l3k3pis23bjsiooete2uf5lpq1pde6q2.apps.googleusercontent.com';
+    const SIGNER_URL = 'https://family-video-signer-448945402803.us-west1.run.app/sign';
+    const TOKEN_STORAGE_KEY = 'campo_family_video_id_token';
+
     function escapeHtml(str) {
         return String(str)
             .replace(/&/g, '&amp;')
@@ -53,6 +57,181 @@
         });
     }
 
+    function getStoredToken() {
+        try {
+            return sessionStorage.getItem(TOKEN_STORAGE_KEY) || '';
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function setStoredToken(token) {
+        try {
+            if (token) sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+            else sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+        } catch (_) {}
+    }
+
+    function waitForGsi(callback, attempts = 0) {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+            callback();
+        } else if (attempts < 50) {
+            setTimeout(() => waitForGsi(callback, attempts + 1), 150);
+        }
+    }
+
+    function setupVideoGate(descEl, name, item, masonry) {
+        let activeVideoEl = null;
+
+        function bindThumbClicks() {
+            const thumbs = item.Thumbs || [];
+            const lightboxItems = thumbs.map((t) => ({
+                src: t.src,
+                isVideo: false,
+                alt: `${name} (${t.label})`
+            }));
+
+            masonry.querySelectorAll('.family-thumb-item').forEach((a, idx) => {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (activeVideoEl) {
+                        const sec = Number(a.dataset.time || 0);
+                        activeVideoEl.currentTime = sec;
+                        activeVideoEl.play().catch(() => {});
+                        activeVideoEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        SiteGallery.openLightbox(lightboxItems, idx);
+                    }
+                });
+            });
+        }
+
+        function renderSignedOut(statusMsg, isError) {
+            activeVideoEl = null;
+            const statusHtml = statusMsg
+                ? `<p class="video-gate-status${isError ? ' is-error' : ''}">${escapeHtml(statusMsg)}</p>`
+                : '';
+            descEl.innerHTML = `
+                <div class="video-gate-card">
+                    <div class="video-gate-info">
+                        <div class="video-gate-title">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <span>Full Video — ${escapeHtml(item.Duration || '')} (${escapeHtml(String(item.SizeMB || ''))} MB)</span>
+                        </div>
+                        <p class="video-gate-sub">
+                            Sign in with an approved Google account to stream this home movie and jump directly to any scene thumbnail below.
+                        </p>
+                        ${statusHtml}
+                    </div>
+                    <div id="gsi-btn-slot" class="gsi-btn-slot"></div>
+                </div>
+            `;
+
+            waitForGsi(() => {
+                window.google.accounts.id.initialize({
+                    client_id: GOOGLE_CLIENT_ID,
+                    callback: (response) => {
+                        if (response && response.credential) {
+                            setStoredToken(response.credential);
+                            requestSignedVideo(response.credential);
+                        }
+                    }
+                });
+                const slot = document.getElementById('gsi-btn-slot');
+                if (slot) {
+                    window.google.accounts.id.renderButton(slot, {
+                        theme: 'outline',
+                        size: 'large',
+                        text: 'signin_with',
+                        shape: 'rectangular'
+                    });
+                }
+            });
+        }
+
+        function renderPlayer(signedUrl, email) {
+            descEl.innerHTML = `
+                <div class="family-player-wrap">
+                    <div class="family-player-bar">
+                        <span class="family-player-meta">
+                            <i class="fas fa-unlock" aria-hidden="true"></i>
+                            Signed in as <strong>${escapeHtml(email)}</strong> &middot; ${escapeHtml(item.Duration || '')} &middot; Click any thumbnail below to jump to that moment
+                        </span>
+                        <button type="button" id="family-signout-btn" class="family-signout-btn">Sign out</button>
+                    </div>
+                    <video id="family-video-player" class="family-video-player" controls playsinline preload="metadata" poster="${escapeHtml(item.Cover || '')}">
+                        <source src="${escapeHtml(signedUrl)}" type="video/mp4">
+                    </video>
+                </div>
+            `;
+
+            activeVideoEl = document.getElementById('family-video-player');
+            const signOutBtn = document.getElementById('family-signout-btn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', () => {
+                    setStoredToken('');
+                    if (window.google && window.google.accounts && window.google.accounts.id) {
+                        window.google.accounts.id.disableAutoSelect();
+                    }
+                    renderSignedOut('Signed out.', false);
+                });
+            }
+        }
+
+        async function requestSignedVideo(credential) {
+            descEl.innerHTML = `
+                <div class="video-gate-card">
+                    <div class="video-gate-info">
+                        <div class="video-gate-title">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                            <span>Unlocking ${escapeHtml(name)}…</span>
+                        </div>
+                        <p class="video-gate-sub">Verifying your Google account and preparing secure video stream…</p>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(SIGNER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential, file: item.File })
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data.url) {
+                    renderPlayer(data.url, data.email || 'family member');
+                    return;
+                }
+
+                if (res.status === 401) {
+                    setStoredToken('');
+                    renderSignedOut('Your Google sign-in session expired. Please sign in again.', false);
+                    return;
+                }
+
+                if (res.status === 403) {
+                    setStoredToken('');
+                    renderSignedOut(data.message || 'This Google account is not on the family access list.', true);
+                    return;
+                }
+
+                renderSignedOut(data.error || `Unable to load video (HTTP ${res.status}).`, true);
+            } catch (_) {
+                renderSignedOut('Could not reach the video authentication service. Please try again.', true);
+            }
+        }
+
+        bindThumbClicks();
+
+        const existingToken = getStoredToken();
+        if (existingToken) {
+            requestSignedVideo(existingToken);
+        } else {
+            renderSignedOut('', false);
+        }
+    }
+
     async function init() {
         const params = new URLSearchParams(window.location.search);
         const levelA = params.get('levelA');
@@ -62,7 +241,6 @@
         const leafSection = document.getElementById('generic-container');
 
         if (!levelA) {
-            // Level 0: Disc range groups in chronological order
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
@@ -103,7 +281,6 @@
             return;
         }
 
-        // Fetch selected disc-range group JSON
         const slug = slugify(levelA);
         let groupData;
         try {
@@ -127,7 +304,6 @@
         );
 
         if (!levelB) {
-            // Level 1: Individual discs inside the selected range
             if (leafSection) leafSection.classList.add('hide');
             const headerEl = parentSection.querySelector('.generic-header');
             const container = parentSection.querySelector('.generic-leaf-container');
@@ -158,7 +334,6 @@
             return;
         }
 
-        // Level 2: Single disc detail view (SSO video gate + scene thumbnails)
         if (parentSection) parentSection.classList.add('hide');
         const headerEl = leafSection.querySelector('.generic-header');
         const descEl = leafSection.querySelector('.generic-description');
@@ -175,26 +350,6 @@
 
         const [name, item] = found;
         document.title = `Kanhar Munshi | ${name}`;
-
-        if (descEl) {
-            descEl.innerHTML = `
-                <div class="video-gate-card">
-                    <div class="video-gate-info">
-                        <div class="video-gate-title">
-                            <i class="fas fa-lock" aria-hidden="true"></i>
-                            <span>Full Video — ${escapeHtml(item.Duration || '')} (${escapeHtml(String(item.SizeMB || ''))} MB)</span>
-                        </div>
-                        <p class="video-gate-sub">
-                            Scene previews below are public. Full home movie playback is stored privately in Google Cloud Storage and requires approved family Google sign-in.
-                        </p>
-                    </div>
-                    <button type="button" class="video-gate-btn" disabled title="Google SSO video playback coming in Step B">
-                        <i class="fab fa-google" aria-hidden="true"></i>
-                        <span>Sign in with Google to Watch (Coming Soon)</span>
-                    </button>
-                </div>
-            `;
-        }
 
         const thumbs = item.Thumbs || [];
         const masonry = document.createElement('div');
@@ -214,17 +369,9 @@
         container.appendChild(masonry);
         enhanceImages(masonry);
 
-        const lightboxItems = thumbs.map((t) => ({
-            src: t.src,
-            isVideo: false,
-            alt: `${name} (${t.label})`
-        }));
-        masonry.querySelectorAll('.family-thumb-item').forEach((a, idx) => {
-            a.addEventListener('click', (e) => {
-                e.preventDefault();
-                SiteGallery.openLightbox(lightboxItems, idx);
-            });
-        });
+        if (descEl) {
+            setupVideoGate(descEl, name, item, masonry);
+        }
     }
 
     init();
