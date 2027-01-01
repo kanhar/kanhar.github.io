@@ -1,0 +1,1422 @@
+{
+  "Cd_41": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 41,
+    "File": "Cd_41.mp4",
+    "Duration": "1h 28m",
+    "DurationSec": 5313,
+    "SizeMB": 450.8,
+    "Cover": "media/family-videos/cd-41/thumb_10.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-41/thumb_01.webp",
+        "time": 159,
+        "label": "02:39"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_02.webp",
+        "time": 604,
+        "label": "10:04"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_03.webp",
+        "time": 1048,
+        "label": "17:28"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_04.webp",
+        "time": 1492,
+        "label": "24:52"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_05.webp",
+        "time": 1937,
+        "label": "32:17"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_06.webp",
+        "time": 2381,
+        "label": "39:41"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_07.webp",
+        "time": 2825,
+        "label": "47:05"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_08.webp",
+        "time": 3270,
+        "label": "54:30"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_09.webp",
+        "time": 3714,
+        "label": "1:01:54"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_10.webp",
+        "time": 4158,
+        "label": "1:09:18"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_11.webp",
+        "time": 4603,
+        "label": "1:16:43"
+      },
+      {
+        "src": "media/family-videos/cd-41/thumb_12.webp",
+        "time": 5047,
+        "label": "1:24:07"
+      }
+    ]
+  },
+  "Cd_42": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 42,
+    "File": "Cd_42.mp4",
+    "Duration": "1h 30m",
+    "DurationSec": 5436,
+    "SizeMB": 333.1,
+    "Cover": "media/family-videos/cd-42/thumb_04.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-42/thumb_01.webp",
+        "time": 163,
+        "label": "02:43"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_02.webp",
+        "time": 618,
+        "label": "10:18"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_03.webp",
+        "time": 1072,
+        "label": "17:52"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_04.webp",
+        "time": 1527,
+        "label": "25:27"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_05.webp",
+        "time": 1982,
+        "label": "33:02"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_06.webp",
+        "time": 2436,
+        "label": "40:36"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_07.webp",
+        "time": 2891,
+        "label": "48:11"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_08.webp",
+        "time": 3346,
+        "label": "55:46"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_09.webp",
+        "time": 3801,
+        "label": "1:03:21"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_10.webp",
+        "time": 4255,
+        "label": "1:10:55"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_11.webp",
+        "time": 4710,
+        "label": "1:18:30"
+      },
+      {
+        "src": "media/family-videos/cd-42/thumb_12.webp",
+        "time": 5165,
+        "label": "1:26:05"
+      }
+    ]
+  },
+  "Cd_43": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 43,
+    "File": "Cd_43.mp4",
+    "Duration": "1h 30m",
+    "DurationSec": 5436,
+    "SizeMB": 333.1,
+    "Cover": "media/family-videos/cd-43/thumb_04.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-43/thumb_01.webp",
+        "time": 163,
+        "label": "02:43"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_02.webp",
+        "time": 618,
+        "label": "10:18"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_03.webp",
+        "time": 1072,
+        "label": "17:52"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_04.webp",
+        "time": 1527,
+        "label": "25:27"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_05.webp",
+        "time": 1982,
+        "label": "33:02"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_06.webp",
+        "time": 2436,
+        "label": "40:36"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_07.webp",
+        "time": 2891,
+        "label": "48:11"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_08.webp",
+        "time": 3346,
+        "label": "55:46"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_09.webp",
+        "time": 3801,
+        "label": "1:03:21"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_10.webp",
+        "time": 4255,
+        "label": "1:10:55"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_11.webp",
+        "time": 4710,
+        "label": "1:18:30"
+      },
+      {
+        "src": "media/family-videos/cd-43/thumb_12.webp",
+        "time": 5165,
+        "label": "1:26:05"
+      }
+    ]
+  },
+  "Cd_44": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 44,
+    "File": "Cd_44.mp4",
+    "Duration": "1h 30m",
+    "DurationSec": 5409,
+    "SizeMB": 480.5,
+    "Cover": "media/family-videos/cd-44/thumb_08.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-44/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_02.webp",
+        "time": 615,
+        "label": "10:15"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_03.webp",
+        "time": 1067,
+        "label": "17:47"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_04.webp",
+        "time": 1519,
+        "label": "25:19"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_05.webp",
+        "time": 1972,
+        "label": "32:52"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_06.webp",
+        "time": 2424,
+        "label": "40:24"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_07.webp",
+        "time": 2876,
+        "label": "47:56"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_08.webp",
+        "time": 3329,
+        "label": "55:29"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_09.webp",
+        "time": 3781,
+        "label": "1:03:01"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_10.webp",
+        "time": 4234,
+        "label": "1:10:34"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_11.webp",
+        "time": 4686,
+        "label": "1:18:06"
+      },
+      {
+        "src": "media/family-videos/cd-44/thumb_12.webp",
+        "time": 5138,
+        "label": "1:25:38"
+      }
+    ]
+  },
+  "Cd_45 Bob's 40th": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 45,
+    "File": "Cd_45 Bob's 40th.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5392,
+    "SizeMB": 443.6,
+    "Cover": "media/family-videos/cd-45-bob-s-40th/thumb_01.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_02.webp",
+        "time": 613,
+        "label": "10:13"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_03.webp",
+        "time": 1064,
+        "label": "17:44"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_04.webp",
+        "time": 1515,
+        "label": "25:15"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_05.webp",
+        "time": 1966,
+        "label": "32:46"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_06.webp",
+        "time": 2417,
+        "label": "40:17"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_07.webp",
+        "time": 2868,
+        "label": "47:48"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_08.webp",
+        "time": 3319,
+        "label": "55:19"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_09.webp",
+        "time": 3770,
+        "label": "1:02:50"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_10.webp",
+        "time": 4221,
+        "label": "1:10:21"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_11.webp",
+        "time": 4672,
+        "label": "1:17:52"
+      },
+      {
+        "src": "media/family-videos/cd-45-bob-s-40th/thumb_12.webp",
+        "time": 5123,
+        "label": "1:25:23"
+      }
+    ]
+  },
+  "Cd_46": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 46,
+    "File": "Cd_46.mp4",
+    "Duration": "1h 17m",
+    "DurationSec": 4662,
+    "SizeMB": 350.4,
+    "Cover": "media/family-videos/cd-46/thumb_04.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-46/thumb_01.webp",
+        "time": 140,
+        "label": "02:20"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_02.webp",
+        "time": 530,
+        "label": "08:50"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_03.webp",
+        "time": 920,
+        "label": "15:20"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_04.webp",
+        "time": 1310,
+        "label": "21:50"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_05.webp",
+        "time": 1699,
+        "label": "28:19"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_06.webp",
+        "time": 2089,
+        "label": "34:49"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_07.webp",
+        "time": 2479,
+        "label": "41:19"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_08.webp",
+        "time": 2869,
+        "label": "47:49"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_09.webp",
+        "time": 3259,
+        "label": "54:19"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_10.webp",
+        "time": 3649,
+        "label": "1:00:49"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_11.webp",
+        "time": 4039,
+        "label": "1:07:19"
+      },
+      {
+        "src": "media/family-videos/cd-46/thumb_12.webp",
+        "time": 4429,
+        "label": "1:13:49"
+      }
+    ]
+  },
+  "Cd_47": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 47,
+    "File": "Cd_47.mp4",
+    "Duration": "1h 00m",
+    "DurationSec": 3602,
+    "SizeMB": 308.8,
+    "Cover": "media/family-videos/cd-47/thumb_02.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-47/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_02.webp",
+        "time": 409,
+        "label": "06:49"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_03.webp",
+        "time": 711,
+        "label": "11:51"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_04.webp",
+        "time": 1012,
+        "label": "16:52"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_05.webp",
+        "time": 1313,
+        "label": "21:53"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_06.webp",
+        "time": 1614,
+        "label": "26:54"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_07.webp",
+        "time": 1916,
+        "label": "31:56"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_08.webp",
+        "time": 2217,
+        "label": "36:57"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_09.webp",
+        "time": 2518,
+        "label": "41:58"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_10.webp",
+        "time": 2819,
+        "label": "46:59"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_11.webp",
+        "time": 3121,
+        "label": "52:01"
+      },
+      {
+        "src": "media/family-videos/cd-47/thumb_12.webp",
+        "time": 3422,
+        "label": "57:02"
+      }
+    ]
+  },
+  "Cd_48": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 48,
+    "File": "Cd_48.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5392,
+    "SizeMB": 450.0,
+    "Cover": "media/family-videos/cd-48/thumb_01.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-48/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_02.webp",
+        "time": 613,
+        "label": "10:13"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_03.webp",
+        "time": 1064,
+        "label": "17:44"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_04.webp",
+        "time": 1515,
+        "label": "25:15"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_05.webp",
+        "time": 1966,
+        "label": "32:46"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_06.webp",
+        "time": 2417,
+        "label": "40:17"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_07.webp",
+        "time": 2868,
+        "label": "47:48"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_08.webp",
+        "time": 3319,
+        "label": "55:19"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_09.webp",
+        "time": 3770,
+        "label": "1:02:50"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_10.webp",
+        "time": 4221,
+        "label": "1:10:21"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_11.webp",
+        "time": 4672,
+        "label": "1:17:52"
+      },
+      {
+        "src": "media/family-videos/cd-48/thumb_12.webp",
+        "time": 5123,
+        "label": "1:25:23"
+      }
+    ]
+  },
+  "Cd_49": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 49,
+    "File": "Cd_49.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5374,
+    "SizeMB": 529.4,
+    "Cover": "media/family-videos/cd-49/thumb_12.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-49/thumb_01.webp",
+        "time": 161,
+        "label": "02:41"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_02.webp",
+        "time": 611,
+        "label": "10:11"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_03.webp",
+        "time": 1060,
+        "label": "17:40"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_04.webp",
+        "time": 1510,
+        "label": "25:10"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_05.webp",
+        "time": 1959,
+        "label": "32:39"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_06.webp",
+        "time": 2409,
+        "label": "40:09"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_07.webp",
+        "time": 2858,
+        "label": "47:38"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_08.webp",
+        "time": 3308,
+        "label": "55:08"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_09.webp",
+        "time": 3757,
+        "label": "1:02:37"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_10.webp",
+        "time": 4207,
+        "label": "1:10:07"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_11.webp",
+        "time": 4656,
+        "label": "1:17:36"
+      },
+      {
+        "src": "media/family-videos/cd-49/thumb_12.webp",
+        "time": 5106,
+        "label": "1:25:06"
+      }
+    ]
+  },
+  "Cd_50": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 50,
+    "File": "Cd_50.mp4",
+    "Duration": "1h 59m",
+    "DurationSec": 7188,
+    "SizeMB": 599.0,
+    "Cover": "media/family-videos/cd-50/thumb_04.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-50/thumb_01.webp",
+        "time": 216,
+        "label": "03:36"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_02.webp",
+        "time": 817,
+        "label": "13:37"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_03.webp",
+        "time": 1418,
+        "label": "23:38"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_04.webp",
+        "time": 2019,
+        "label": "33:39"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_05.webp",
+        "time": 2620,
+        "label": "43:40"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_06.webp",
+        "time": 3222,
+        "label": "53:42"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_07.webp",
+        "time": 3823,
+        "label": "1:03:43"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_08.webp",
+        "time": 4424,
+        "label": "1:13:44"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_09.webp",
+        "time": 5025,
+        "label": "1:23:45"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_10.webp",
+        "time": 5626,
+        "label": "1:33:46"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_11.webp",
+        "time": 6227,
+        "label": "1:43:47"
+      },
+      {
+        "src": "media/family-videos/cd-50/thumb_12.webp",
+        "time": 6829,
+        "label": "1:53:49"
+      }
+    ]
+  },
+  "Cd_51": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 51,
+    "File": "Cd_51.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5397,
+    "SizeMB": 491.9,
+    "Cover": "media/family-videos/cd-51/thumb_08.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-51/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_02.webp",
+        "time": 613,
+        "label": "10:13"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_03.webp",
+        "time": 1065,
+        "label": "17:45"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_04.webp",
+        "time": 1516,
+        "label": "25:16"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_05.webp",
+        "time": 1968,
+        "label": "32:48"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_06.webp",
+        "time": 2419,
+        "label": "40:19"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_07.webp",
+        "time": 2870,
+        "label": "47:50"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_08.webp",
+        "time": 3322,
+        "label": "55:22"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_09.webp",
+        "time": 3773,
+        "label": "1:02:53"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_10.webp",
+        "time": 4225,
+        "label": "1:10:25"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_11.webp",
+        "time": 4676,
+        "label": "1:17:56"
+      },
+      {
+        "src": "media/family-videos/cd-51/thumb_12.webp",
+        "time": 5127,
+        "label": "1:25:27"
+      }
+    ]
+  },
+  "Cd_52": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 52,
+    "File": "Cd_52.mp4",
+    "Duration": "1h 00m",
+    "DurationSec": 3610,
+    "SizeMB": 336.6,
+    "Cover": "media/family-videos/cd-52/thumb_01.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-52/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_02.webp",
+        "time": 410,
+        "label": "06:50"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_03.webp",
+        "time": 712,
+        "label": "11:52"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_04.webp",
+        "time": 1014,
+        "label": "16:54"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_05.webp",
+        "time": 1316,
+        "label": "21:56"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_06.webp",
+        "time": 1618,
+        "label": "26:58"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_07.webp",
+        "time": 1920,
+        "label": "32:00"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_08.webp",
+        "time": 2222,
+        "label": "37:02"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_09.webp",
+        "time": 2523,
+        "label": "42:03"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_10.webp",
+        "time": 2825,
+        "label": "47:05"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_11.webp",
+        "time": 3127,
+        "label": "52:07"
+      },
+      {
+        "src": "media/family-videos/cd-52/thumb_12.webp",
+        "time": 3429,
+        "label": "57:09"
+      }
+    ]
+  },
+  "Cd_53": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 53,
+    "File": "Cd_53.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5393,
+    "SizeMB": 452.0,
+    "Cover": "media/family-videos/cd-53/thumb_07.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-53/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_02.webp",
+        "time": 613,
+        "label": "10:13"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_03.webp",
+        "time": 1064,
+        "label": "17:44"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_04.webp",
+        "time": 1515,
+        "label": "25:15"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_05.webp",
+        "time": 1966,
+        "label": "32:46"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_06.webp",
+        "time": 2417,
+        "label": "40:17"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_07.webp",
+        "time": 2868,
+        "label": "47:48"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_08.webp",
+        "time": 3319,
+        "label": "55:19"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_09.webp",
+        "time": 3770,
+        "label": "1:02:50"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_10.webp",
+        "time": 4222,
+        "label": "1:10:22"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_11.webp",
+        "time": 4673,
+        "label": "1:17:53"
+      },
+      {
+        "src": "media/family-videos/cd-53/thumb_12.webp",
+        "time": 5124,
+        "label": "1:25:24"
+      }
+    ]
+  },
+  "Cd_54": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 54,
+    "File": "Cd_54.mp4",
+    "Duration": "59m",
+    "DurationSec": 3590,
+    "SizeMB": 274.9,
+    "Cover": "media/family-videos/cd-54/thumb_12.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-54/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_02.webp",
+        "time": 408,
+        "label": "06:48"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_03.webp",
+        "time": 708,
+        "label": "11:48"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_04.webp",
+        "time": 1008,
+        "label": "16:48"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_05.webp",
+        "time": 1309,
+        "label": "21:49"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_06.webp",
+        "time": 1609,
+        "label": "26:49"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_07.webp",
+        "time": 1909,
+        "label": "31:49"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_08.webp",
+        "time": 2209,
+        "label": "36:49"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_09.webp",
+        "time": 2510,
+        "label": "41:50"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_10.webp",
+        "time": 2810,
+        "label": "46:50"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_11.webp",
+        "time": 3110,
+        "label": "51:50"
+      },
+      {
+        "src": "media/family-videos/cd-54/thumb_12.webp",
+        "time": 3411,
+        "label": "56:51"
+      }
+    ]
+  },
+  "Cd_55": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 55,
+    "File": "Cd_55.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5388,
+    "SizeMB": 570.6,
+    "Cover": "media/family-videos/cd-55/thumb_09.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-55/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_02.webp",
+        "time": 612,
+        "label": "10:12"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_03.webp",
+        "time": 1063,
+        "label": "17:43"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_04.webp",
+        "time": 1514,
+        "label": "25:14"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_05.webp",
+        "time": 1964,
+        "label": "32:44"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_06.webp",
+        "time": 2415,
+        "label": "40:15"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_07.webp",
+        "time": 2866,
+        "label": "47:46"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_08.webp",
+        "time": 3316,
+        "label": "55:16"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_09.webp",
+        "time": 3767,
+        "label": "1:02:47"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_10.webp",
+        "time": 4218,
+        "label": "1:10:18"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_11.webp",
+        "time": 4668,
+        "label": "1:17:48"
+      },
+      {
+        "src": "media/family-videos/cd-55/thumb_12.webp",
+        "time": 5119,
+        "label": "1:25:19"
+      }
+    ]
+  },
+  "Cd_56": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 56,
+    "File": "Cd_56.mp4",
+    "Duration": "1h 00m",
+    "DurationSec": 3604,
+    "SizeMB": 380.7,
+    "Cover": "media/family-videos/cd-56/thumb_01.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-56/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_02.webp",
+        "time": 410,
+        "label": "06:50"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_03.webp",
+        "time": 711,
+        "label": "11:51"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_04.webp",
+        "time": 1012,
+        "label": "16:52"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_05.webp",
+        "time": 1314,
+        "label": "21:54"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_06.webp",
+        "time": 1615,
+        "label": "26:55"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_07.webp",
+        "time": 1916,
+        "label": "31:56"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_08.webp",
+        "time": 2218,
+        "label": "36:58"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_09.webp",
+        "time": 2519,
+        "label": "41:59"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_10.webp",
+        "time": 2821,
+        "label": "47:01"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_11.webp",
+        "time": 3122,
+        "label": "52:02"
+      },
+      {
+        "src": "media/family-videos/cd-56/thumb_12.webp",
+        "time": 3423,
+        "label": "57:03"
+      }
+    ]
+  },
+  "Cd_57": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 57,
+    "File": "Cd_57.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5389,
+    "SizeMB": 566.7,
+    "Cover": "media/family-videos/cd-57/thumb_07.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-57/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_02.webp",
+        "time": 612,
+        "label": "10:12"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_03.webp",
+        "time": 1063,
+        "label": "17:43"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_04.webp",
+        "time": 1514,
+        "label": "25:14"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_05.webp",
+        "time": 1965,
+        "label": "32:45"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_06.webp",
+        "time": 2415,
+        "label": "40:15"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_07.webp",
+        "time": 2866,
+        "label": "47:46"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_08.webp",
+        "time": 3317,
+        "label": "55:17"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_09.webp",
+        "time": 3768,
+        "label": "1:02:48"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_10.webp",
+        "time": 4218,
+        "label": "1:10:18"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_11.webp",
+        "time": 4669,
+        "label": "1:17:49"
+      },
+      {
+        "src": "media/family-videos/cd-57/thumb_12.webp",
+        "time": 5120,
+        "label": "1:25:20"
+      }
+    ]
+  },
+  "Cd_58": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 58,
+    "File": "Cd_58.mp4",
+    "Duration": "1h 29m",
+    "DurationSec": 5390,
+    "SizeMB": 518.0,
+    "Cover": "media/family-videos/cd-58/thumb_09.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-58/thumb_01.webp",
+        "time": 162,
+        "label": "02:42"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_02.webp",
+        "time": 612,
+        "label": "10:12"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_03.webp",
+        "time": 1063,
+        "label": "17:43"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_04.webp",
+        "time": 1514,
+        "label": "25:14"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_05.webp",
+        "time": 1965,
+        "label": "32:45"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_06.webp",
+        "time": 2416,
+        "label": "40:16"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_07.webp",
+        "time": 2866,
+        "label": "47:46"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_08.webp",
+        "time": 3317,
+        "label": "55:17"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_09.webp",
+        "time": 3768,
+        "label": "1:02:48"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_10.webp",
+        "time": 4219,
+        "label": "1:10:19"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_11.webp",
+        "time": 4670,
+        "label": "1:17:50"
+      },
+      {
+        "src": "media/family-videos/cd-58/thumb_12.webp",
+        "time": 5120,
+        "label": "1:25:20"
+      }
+    ]
+  },
+  "Cd_59": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 59,
+    "File": "Cd_59.mp4",
+    "Duration": "1h 00m",
+    "DurationSec": 3609,
+    "SizeMB": 303.2,
+    "Cover": "media/family-videos/cd-59/thumb_04.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-59/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_02.webp",
+        "time": 410,
+        "label": "06:50"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_03.webp",
+        "time": 712,
+        "label": "11:52"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_04.webp",
+        "time": 1014,
+        "label": "16:54"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_05.webp",
+        "time": 1316,
+        "label": "21:56"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_06.webp",
+        "time": 1617,
+        "label": "26:57"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_07.webp",
+        "time": 1919,
+        "label": "31:59"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_08.webp",
+        "time": 2221,
+        "label": "37:01"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_09.webp",
+        "time": 2523,
+        "label": "42:03"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_10.webp",
+        "time": 2825,
+        "label": "47:05"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_11.webp",
+        "time": 3126,
+        "label": "52:06"
+      },
+      {
+        "src": "media/family-videos/cd-59/thumb_12.webp",
+        "time": 3428,
+        "label": "57:08"
+      }
+    ]
+  },
+  "Cd_60": {
+    "Group": "Discs 41-60",
+    "DiscNumber": 60,
+    "File": "Cd_60.mp4",
+    "Duration": "59m",
+    "DurationSec": 3593,
+    "SizeMB": 290.9,
+    "Cover": "media/family-videos/cd-60/thumb_12.webp",
+    "Thumbs": [
+      {
+        "src": "media/family-videos/cd-60/thumb_01.webp",
+        "time": 108,
+        "label": "01:48"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_02.webp",
+        "time": 408,
+        "label": "06:48"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_03.webp",
+        "time": 709,
+        "label": "11:49"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_04.webp",
+        "time": 1009,
+        "label": "16:49"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_05.webp",
+        "time": 1310,
+        "label": "21:50"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_06.webp",
+        "time": 1610,
+        "label": "26:50"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_07.webp",
+        "time": 1911,
+        "label": "31:51"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_08.webp",
+        "time": 2211,
+        "label": "36:51"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_09.webp",
+        "time": 2512,
+        "label": "41:52"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_10.webp",
+        "time": 2812,
+        "label": "46:52"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_11.webp",
+        "time": 3113,
+        "label": "51:53"
+      },
+      {
+        "src": "media/family-videos/cd-60/thumb_12.webp",
+        "time": 3413,
+        "label": "56:53"
+      }
+    ]
+  }
+}

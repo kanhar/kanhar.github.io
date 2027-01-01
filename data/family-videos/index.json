@@ -1,0 +1,51 @@
+[
+  {
+    "group": "Discs 1-20",
+    "slug": "discs-1-20",
+    "cover": "media/family-videos/cd-2/thumb_01.webp",
+    "count": 16,
+    "order": 1
+  },
+  {
+    "group": "Discs 21-40",
+    "slug": "discs-21-40",
+    "cover": "media/family-videos/cd-21/thumb_07.webp",
+    "count": 20,
+    "order": 2
+  },
+  {
+    "group": "Discs 41-60",
+    "slug": "discs-41-60",
+    "cover": "media/family-videos/cd-41/thumb_10.webp",
+    "count": 20,
+    "order": 3
+  },
+  {
+    "group": "Discs 61-80",
+    "slug": "discs-61-80",
+    "cover": "media/family-videos/cd-61/thumb_01.webp",
+    "count": 19,
+    "order": 4
+  },
+  {
+    "group": "Discs 81-100",
+    "slug": "discs-81-100",
+    "cover": "media/family-videos/cd-81/thumb_04.webp",
+    "count": 20,
+    "order": 5
+  },
+  {
+    "group": "Discs 101-120",
+    "slug": "discs-101-120",
+    "cover": "media/family-videos/cd-101/thumb_05.webp",
+    "count": 17,
+    "order": 6
+  },
+  {
+    "group": "Discs 121-139",
+    "slug": "discs-121-139",
+    "cover": "media/family-videos/cd-122/thumb_01.webp",
+    "count": 11,
+    "order": 7
+  }
+]

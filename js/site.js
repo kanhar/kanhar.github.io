@@ -3,6 +3,7 @@
 
     const NAV_ITEMS = [
         { label: 'Travel', path: 'travel.html' },
+        { label: 'Video', path: 'video.html' },
         { label: 'Food', path: 'food.html' },
         { label: 'Startups', path: 'startups.html' },
         { label: 'Blog', path: 'blog.html' },
@@ -37,7 +38,7 @@
     function isNavActive(itemPath) {
         const path = window.location.pathname.toLowerCase();
         if (itemPath === 'blog.html' && path.includes('/blog/')) return true;
-        if (itemPath === 'travel.html' && path.endsWith('/video.html')) return true;
+        if (itemPath === 'video.html' && (path.endsWith('/video.html') || path.endsWith('/family-videos.html'))) return true;
         return path.endsWith('/' + itemPath.toLowerCase()) || path === itemPath.toLowerCase();
     }
 

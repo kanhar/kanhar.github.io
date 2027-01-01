@@ -7,6 +7,10 @@ const HOME_ITEMS = {
         "Link": "travel.html",
         "Images": ["media/202003/88200724_214775729927376_7998703320516527320_n_17907107089422525.webp"]
     },
+    "Video": {
+        "Link": "video.html",
+        "Images": ["img/videoSpillianShort.jpg"]
+    },
     "Startups": {
         "Link": "startups.html",
         "Images": ["img/startups-cover.svg"]

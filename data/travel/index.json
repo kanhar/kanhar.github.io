@@ -142,6 +142,6 @@
     "slug": "wedding",
     "cover": "img/videoSpillianShort.jpg",
     "count": 2,
-    "href": "video.html"
+    "href": "video.html?collection=wedding"
   }
 ]

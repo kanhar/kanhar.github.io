@@ -2268,3 +2268,83 @@ main,
     .lightbox-prev { left: 0.5rem; }
     .lightbox-next { right: 0.5rem; }
 }
+
+
+/* ============================================================
+   Family Video Catalog — Gate Banner & Timestamp Badges
+   ============================================================ */
+.video-gate-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem;
+    background: var(--color-sidebar);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.video-gate-info {
+    flex: 1 1 320px;
+}
+
+.video-gate-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+}
+
+.video-gate-title i {
+    color: var(--color-accent);
+    font-size: 0.95rem;
+}
+
+.video-gate-sub {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+.video-gate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.video-gate-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.family-thumb-item {
+    position: relative;
+}
+
+.thumb-timestamp {
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
