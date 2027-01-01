@@ -5,7 +5,7 @@
     const INDEX_URL = 'data/family-videos/index.json';
     const GROUP_PREFIX = 'data/family-videos/';
 
-    const GOOGLE_CLIENT_ID = '448945402803-l3k3pis23bjsiooete2uf5lpq1pde6q2.apps.googleusercontent.com';
+    const GOOGLE_CLIENT_ID = '448945402803-lnqaq1mkdv3cvati8sq0lvogn745sqlq.apps.googleusercontent.com';
     const SIGNER_URL = 'https://family-video-signer-448945402803.us-west1.run.app/sign';
     const TOKEN_STORAGE_KEY = 'campo_family_video_id_token';
 
